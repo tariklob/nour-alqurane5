@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+{% block head %}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"><style>
+#coran{--bg:#f7f3e8;--cd:#fffdf6;--ink2:#1d2b24;--mute:#8a877a;--acc:#155b49;--acc2:#a87a0a;--ln:#e3dcc5;--btn:#fff;
+ background:var(--bg);color:var(--ink2);border-radius:18px;padding:14px;margin-bottom:18px;line-height:1.4}
+#coran.night{--bg:#101a16;--cd:#17241e;--ink2:#eef2e6;--mute:#8d9b92;--acc:#4fd1a0;--acc2:#e0b84a;--ln:#27382f;--btn:#06231a}
+#coran *,#coran *:before,#coran *:after{box-sizing:border-box}
+#coran [hidden]{display:none!important}
+#coran .chead{text-align:center}
+#coran h1{font-family:"Amiri Quran","Scheherazade New",serif;font-weight:400;font-size:2.4rem;margin:.2em 0;color:var(--acc2)}
+#coran .sub,#coran .hint,#coran .prog{color:var(--mute);font-size:.88rem;text-align:center;margin:2px 0}
+#coran .bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+#coran .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#coran .stage{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:18px 14px;margin:12px 0;min-height:250px;max-height:56vh;overflow:auto}
+#coran .v{direction:rtl;text-align:center;font-family:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;font-size:clamp(1.6rem,6vw,2.7rem);line-height:2.1;margin:.2em 0}
+#coran .v.past,#coran .v.nx{color:var(--mute)}#coran .v.now,#coran .v.on{color:var(--acc)}#coran .v.now{animation:cin .4s}#coran .v.nx{opacity:.6}
+#coran .v.long{font-size:clamp(1.3rem,4.5vw,2rem)}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ #coran .v.now{animation:none}#coran .bar i{transition:none}}
+#coran .n{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border:2px solid currentColor;border-radius:50%;font:600 .45em system-ui,sans-serif;margin:0 .5em;vertical-align:middle}
+body.hn #coran .n{display:none}
+#coran .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:9px 0}
+#coran button,#coran select,#coran input{font:inherit;border:1px solid var(--ln);background:var(--cd);color:var(--ink2);padding:9px 13px;border-radius:12px;width:auto;margin:0}
+#coran button{cursor:pointer}#coran input[type=number]{width:5em;text-align:center}
+#coran button:focus-visible,#coran input:focus-visible,#coran select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#coran button.p{background:var(--acc);color:var(--btn);border-color:var(--acc)}
+#coran button:disabled{opacity:.4;cursor:default}
+#coran button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);font-weight:600}
+#coran button.p[aria-pressed="true"]{color:var(--btn)}
+#coran .box{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin:10px 0}
+#coran #cd{text-align:center;color:var(--acc2);font-weight:600;min-height:1.4em}
+#coran .mini{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;text-align:center;font-size:.9rem}
+#coran #q{width:100%;max-width:420px;padding:11px 14px}
+#coran .chips button{border-radius:999px;font-size:.88rem;padding:7px 13px}
+#coran .sr{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border-radius:14px;position:relative;overflow:hidden}
+#coran .sr .no{width:38px;height:38px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:.95rem}
+#coran .sr b{display:block}#coran .sr small{color:var(--mute)}
+#coran .sr .ar{font-family:"Amiri Quran","Scheherazade New",serif;font-size:1.7rem;color:var(--acc2);direction:rtl;text-align:right}
+#coran .sr .pr{position:absolute;left:0;bottom:0;height:4px;background:var(--acc)}
+#coran .sr.done .no{background:var(--acc);color:var(--btn)}
+#coran .err{color:#c0392b;text-align:center;font-weight:600;margin:8px 0}
+#coran.night .err{color:#ff8a7a}
+@media(max-width:600px){ #coran{padding:10px}}
+</style>{% endblock %}
+{% block content %}
+<div id="coran">
+
+<section id="home">
+<div class="chead"><h1>القرآن الكريم</h1><p class="sub">Apprendre et mémoriser · les 114 sourates · récitation de Mahmoud Khalil Al-Hosari</p></div>
+<div id="rs" class="box" style="text-align:center" hidden></div>
+<div class="box mini" id="gs"></div>
+<div class="row"><input id="q" type="search" placeholder="Chercher une sourate (nom ou numéro)" aria-label="Chercher une sourate" autocomplete="off"></div>
+<div class="row chips" id="chips"></div>
+<div id="list"></div>
+<p class="hint" id="teachnote" hidden>Aperçu professeur : la progression n’est pas enregistrée.</p>
+<p class="hint">Une connexion internet est nécessaire : le texte et la récitation se chargent à l’ouverture de chaque sourate.</p>
+</section>
+
+<section id="study" hidden>
+<div class="chead"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button id="hm">← Sourates</button><span class="row" style="margin:0"><button id="sp" aria-label="Sourate précédente">‹</button><button id="sn" aria-label="Sourate suivante">›</button></span></div>
+<h1 id="ttl"></h1><p class="sub" id="sub"></p></div>
+<div class="row">Verset : <input type="number" inputmode="numeric" pattern="[0-9]*" id="gv" min="1" value="1" aria-label="Numéro du verset"><button id="bg">Aller</button>
+<select id="md" aria-label="Mode"><option value="learn">Apprentissage progressif</option><option value="memo">Mémorisation (trous)</option><option value="test">Test (sans texte)</option><option value="listen">Écoute → Répète → Vérifie</option></select></div>
+<div class="bar"><i id="pb"></i></div><div class="prog" id="pt"></div>
+<div class="stage" id="st" aria-live="polite"></div>
+<div id="cd"></div>
+<div class="row"><button id="bp">◀ Précédent</button><button id="bv">🔊 Écouter le verset</button><button id="bn" class="p">Suivant ▶</button></div>
+<div class="row"><button id="bs" class="p" hidden>✅ Voir la réponse</button><button id="bt" hidden>Étape suivante</button><button id="bl" class="p" hidden>🎧 Écouter puis réciter (10 s)</button><button id="bh" aria-pressed="false">👁 Masquer</button><button id="bk" aria-pressed="false">☑ Verset validé</button></div>
+<div class="row">Répéter : <select id="rp"><option value="1">1 fois</option><option value="3">3 fois</option><option value="5">5 fois</option><option value="10">10 fois</option></select>
+<button id="bf" class="p">▶ Lire toute la sourate</button><button id="br">↺ Recommencer</button></div>
+<div class="hint">Espace : suivant · ← : précédent · R : réécouter · H : masquer/afficher · T : mode test · F : plein écran</div>
+<div class="box"><div class="row" style="margin:0">Objectif du jour : versets <input type="number" inputmode="numeric" pattern="[0-9]*" id="of" min="1" aria-label="Premier verset"> → <input type="number" inputmode="numeric" pattern="[0-9]*" id="ot" min="1" aria-label="Dernier verset"> <button id="og" class="p">Aller au verset</button></div>
+<div class="bar"><i id="ob"></i></div><div class="prog" id="op"></div></div>
+<div class="box mini" id="ss"></div>
+<div class="row"><button id="tn" aria-pressed="false">Masquer les numéros</button><button id="th" aria-pressed="false">Masquer les versets précédents</button><button id="ta" aria-pressed="false">Audio automatique</button><button id="tm" aria-pressed="false">🌙 Mode nuit</button></div>
+</section>
+</div>
+<script>
+
+"use strict";
+/* [verses, arabe, nom] — numéro = position + 1 */
+const CFG={{ cfg|tojson }};
+const SUR=CFG.sur;
+const EMB74=["يَٰٓأَيُّهَا ٱلْمُدَّثِّرُ", "قُمْ فَأَنذِرْ", "وَرَبَّكَ فَكَبِّرْ", "وَثِيَابَكَ فَطَهِّرْ", "وَٱلرُّجْزَ فَٱهْجُرْ", "وَلَا تَمْنُن تَسْتَكْثِرُ", "وَلِرَبِّكَ فَٱصْبِرْ", "فَإِذَا نُقِرَ فِى ٱلنَّاقُورِ", "فَذَٰلِكَ يَوْمَئِذٍ يَوْمٌ عَسِيرٌ", "عَلَى ٱلْكَٰفِرِينَ غَيْرُ يَسِيرٍ", "ذَرْنِى وَمَنْ خَلَقْتُ وَحِيدًا", "وَجَعَلْتُ لَهُۥ مَالًا مَّمْدُودًا", "وَبَنِينَ شُهُودًا", "وَمَهَّدتُّ لَهُۥ تَمْهِيدًا", "ثُمَّ يَطْمَعُ أَنْ أَزِيدَ", "كَلَّآ إِنَّهُۥ كَانَ لِءَايَٰتِنَا عَنِيدًا", "سَأُرْهِقُهُۥ صَعُودًا", "إِنَّهُۥ فَكَّرَ وَقَدَّرَ", "فَقُتِلَ كَيْفَ قَدَّرَ", "ثُمَّ قُتِلَ كَيْفَ قَدَّرَ", "ثُمَّ نَظَرَ", "ثُمَّ عَبَسَ وَبَسَرَ", "ثُمَّ أَدْبَرَ وَٱسْتَكْبَرَ", "فَقَالَ إِنْ هَٰذَآ إِلَّا سِحْرٌ يُؤْثَرُ", "إِنْ هَٰذَآ إِلَّا قَوْلُ ٱلْبَشَرِ", "سَأُصْلِيهِ سَقَرَ", "وَمَآ أَدْرَىٰكَ مَا سَقَرُ", "لَا تُبْقِى وَلَا تَذَرُ", "لَوَّاحَةٌ لِّلْبَشَرِ", "عَلَيْهَا تِسْعَةَ عَشَرَ", "وَمَا جَعَلْنَآ أَصْحَٰبَ ٱلنَّارِ إِلَّا مَلَٰٓئِكَةً ۙ وَمَا جَعَلْنَا عِدَّتَهُمْ إِلَّا فِتْنَةً لِّلَّذِينَ كَفَرُوا۟ لِيَسْتَيْقِنَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ وَيَزْدَادَ ٱلَّذِينَ ءَامَنُوٓا۟ إِيمَٰنًا ۙ وَلَا يَرْتَابَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ وَٱلْمُؤْمِنُونَ ۙ وَلِيَقُولَ ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ وَٱلْكَٰفِرُونَ مَاذَآ أَرَادَ ٱللَّهُ بِهَٰذَا مَثَلًا ۚ كَذَٰلِكَ يُضِلُّ ٱللَّهُ مَن يَشَآءُ وَيَهْدِى مَن يَشَآءُ ۚ وَمَا يَعْلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَ ۚ وَمَا هِىَ إِلَّا ذِكْرَىٰ لِلْبَشَرِ", "كَلَّا وَٱلْقَمَرِ", "وَٱلَّيْلِ إِذْ أَدْبَرَ", "وَٱلصُّبْحِ إِذَآ أَسْفَرَ", "إِنَّهَا لَإِحْدَى ٱلْكُبَرِ", "نَذِيرًا لِّلْبَشَرِ", "لِمَن شَآءَ مِنكُمْ أَن يَتَقَدَّمَ أَوْ يَتَأَخَّرَ", "كُلُّ نَفْسٍۭ بِمَا كَسَبَتْ رَهِينَةٌ", "إِلَّآ أَصْحَٰبَ ٱلْيَمِينِ", "فِى جَنَّٰتٍ يَتَسَآءَلُونَ", "عَنِ ٱلْمُجْرِمِينَ", "مَا سَلَكَكُمْ فِى سَقَرَ", "قَالُوا۟ لَمْ نَكُ مِنَ ٱلْمُصَلِّينَ", "وَلَمْ نَكُ نُطْعِمُ ٱلْمِسْكِينَ", "وَكُنَّا نَخُوضُ مَعَ ٱلْخَآئِضِينَ", "وَكُنَّا نُكَذِّبُ بِيَوْمِ ٱلدِّينِ", "حَتَّىٰٓ أَتَىٰنَا ٱلْيَقِينُ", "فَمَا تَنفَعُهُمْ شَفَٰعَةُ ٱلشَّٰفِعِينَ", "فَمَا لَهُمْ عَنِ ٱلتَّذْكِرَةِ مُعْرِضِينَ", "كَأَنَّهُمْ حُمُرٌ مُّسْتَنفِرَةٌ", "فَرَّتْ مِن قَسْوَرَةٍۭ", "بَلْ يُرِيدُ كُلُّ ٱمْرِئٍ مِّنْهُمْ أَن يُؤْتَىٰ صُحُفًا مُّنَشَّرَةً", "كَلَّا ۖ بَل لَّا يَخَافُونَ ٱلْـَٔاخِرَةَ", "كَلَّآ إِنَّهُۥ تَذْكِرَةٌ", "فَمَن شَآءَ ذَكَرَهُۥ", "وَمَا يَذْكُرُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ هُوَ أَهْلُ ٱلتَّقْوَىٰ وَأَهْلُ ٱلْمَغْفِرَةِ"];   /* texte de la sourate 74, issu de votre fichier, utilisé si le chargement échoue */
+const BSM="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+const REC=["Husary_128kbps","Husary_64kbps"];  /* Mahmoud Khalil Al-Hosari, verset par verset (everyayah.com) */
+const K="coran-v1-u"+CFG.userId;
+
+const $=i=>document.getElementById(i);
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const p3=n=>String(n).padStart(3,"0");
+const url=(s,v,r)=>`https://everyayah.com/data/${REC[r]}/${p3(s)}${p3(v)}.mp3`;
+let S={last:{s:0,v:0},learned:{},goal:{},time:0,sessions:0,day:""};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+S.learned={};   /* la progression « validé » vient du serveur */
+const today=new Date().toISOString().slice(0,10);
+if(S.day!==today){S.day=today;S.time=0}
+S.sessions++;
+const save=()=>{try{const {learned,...rest}=S;localStorage.setItem(K,JSON.stringify(rest))}catch(e){}};
+const lcount=n=>(S.learned[n]||[]).filter(Boolean).length;
+
+/* ---------- Texte ---------- */
+const TXT={};
+const base=w=>w.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,"").replace(/ٱ/g,"ا");
+function fixText(n,a){
+  a=a.map(t=>t.replace(/[۝٠-٩]/g,"").replace(/\s+/g," ").trim());
+  if(n!==1&&n!==9&&a.length){const w=a[0].split(" ");
+    if(base(w.slice(0,4).join(" "))==="بسم الله الرحمن الرحيم")a[0]=w.slice(4).join(" ")}
+  return a;
+}
+async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function loadSurah(n){
+  if(TXT[n])return TXT[n];
+  try{const c=JSON.parse(localStorage.getItem("coran-t"+n)||"null");if(c&&c.length===SUR[n-1][0])return TXT[n]=c}catch(e){}
+  let a=null;
+  try{const j=await getJSON(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`);a=j.data.ayahs.map(x=>x.text)}catch(e){}
+  if(!a){try{const j=await getJSON(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${n}`);a=j.verses.map(x=>x.text_uthmani)}catch(e){}}
+  if(!a&&n===74)a=EMB74.slice();
+  if(!a)throw new Error("texte");
+  a=fixText(n,a);
+  if(a.length===SUR[n-1][0])try{localStorage.setItem("coran-t"+n,JSON.stringify(a))}catch(e){}
+  return TXT[n]=a;
+}
+
+/* ---------- Audio (verset par verset) ---------- */
+const A=new Audio(),PRE=new Audio();
+let pid=0,gapT=null,rec=0;
+function info(t){$("cd").textContent=t}
+function stopAudio(){pid++;clearTimeout(gapT);A.onended=A.onerror=null;A.pause()}
+function playOne(s,v,cb){
+  const my=pid;let r=rec;
+  const load=()=>{A.src=url(s,v,r);const p=A.play();if(p&&p.catch)p.catch(()=>{})};
+  A.onended=()=>{if(my===pid&&cb)cb()};
+  A.onerror=()=>{if(my!==pid)return;
+    if(r+1<REC.length){r++;rec=r;load()}else{stopAudio();full=false;paused=false;setFullBtn();info("Audio indisponible : vérifie ta connexion internet.")}};
+  load();
+}
+function preload(s,v){if(v<=SUR[s-1][0]){PRE.src=url(s,v,rec);PRE.load()}}
+function playVerse(i,n,done){
+  stopAudio();const my=pid;let left=n;info("");
+  const once=()=>{preload(sid,i+2);playOne(sid,i+1,()=>{if(my!==pid)return;
+    if(--left>0)gapT=setTimeout(once,700);else if(done)done()})};
+  once();
+}
+
+/* ---------- État d'étude ---------- */
+let sid=0,V=[],N=0,cur=0,mode="learn",full=false,paused=false,hideOld=false,auto=false,reveal=false,hid=false,stage=1,tm=null,cdt=null,builtFull=0;
+const st=$("st");
+const clean=v=>v.replace(/ ([ۖ-ۜ])/g,"$1");
+function masked(v){const w=clean(v).split(" ");if(stage===1)return w.join(" ");
+  return w.map((x,i)=>(stage===2?i%2===0:i===0)?x:"……").join(" ")}
+const num=i=>`<span class="n">${ar(i+1)}</span>`;
+const cls=i=>V[i].length>200?" long":"";
+const showBsm=()=>sid!==1&&sid!==9;
+function setFullBtn(){$("bf").textContent=full?(paused?"▶ Reprendre":"⏸ Pause"):"▶ Lire toute la sourate"}
+
+function render(){
+  clearTimeout(tm);let h="";
+  if(full){
+    if(builtFull!==sid){
+      h=showBsm()?`<div class="v" style="color:var(--acc2)">${BSM}</div>`:"";
+      for(let i=0;i<N;i++)h+=`<div class="v${cls(i)} past" id="v${i}">${V[i]}${num(i)}</div>`;
+      st.innerHTML=h;builtFull=sid;
+    }
+    st.querySelectorAll(".v[id]").forEach((e,i)=>{e.classList.toggle("on",i===cur);e.classList.toggle("past",i!==cur)});
+  }else{
+    builtFull=0;
+    if(cur===0&&showBsm())h+=`<div class="v" style="color:var(--acc2)">${BSM}</div>`;
+    const from=mode==="learn"?(hideOld?cur:0):Math.max(0,cur-1);
+    if(!(hideOld&&mode==="learn"))for(let i=from;i<cur;i++)h+=`<div class="v${cls(i)} past">${V[i]}${num(i)}</div>`;
+    let t;const shown=!hid&&(mode==="learn"||mode==="memo"||reveal);
+    if(!shown)t=`<span style="color:var(--mute);font-size:.6em">${mode==="memo"||hid?"(texte masqué)":"Récite de mémoire, puis vérifie"}</span>`;
+    else t=mode==="memo"?masked(V[cur]):V[cur];
+    h+=`<div class="v${cls(cur)} now" id="v${cur}">${t}${num(cur)}</div>`;
+    if(mode==="learn"&&cur<N-1)h+=`<div class="v nx">؟ ؟ ؟ ؟ ؟${num(cur+1)}</div>`;
+    if(mode==="memo"&&stage<3&&!hid)tm=setTimeout(()=>{stage++;render()},5000);
+    st.innerHTML=h;
+  }
+  const e=$("v"+cur);if(e)e.scrollIntoView({block:"nearest",behavior:"smooth"});
+  $("pb").style.width=((cur+1)/N*100)+"%";
+  $("pt").textContent=`Verset ${cur+1} / ${N} · Reste : ${N-cur-1} verset${N-cur-1>1?"s":""}`;
+  $("bp").disabled=cur===0;$("bn").disabled=cur===N-1;$("gv").value=cur+1;
+  $("bs").hidden=!((mode==="test"||mode==="listen")&&!reveal);
+  $("bt").hidden=mode!=="memo";$("bl").hidden=mode!=="listen";
+  $("bh").setAttribute("aria-pressed",hid);$("bh").textContent=hid?"👁 Afficher":"👁 Masquer";
+  $("bk").setAttribute("aria-pressed",!!(S.learned[sid]||[])[cur]);
+  setFullBtn();stats();
+}
+function goal(){const g=S.goal[sid]||(S.goal[sid]={from:1,to:N});return g}
+function setIn(id,v){const e=$(id);if(document.activeElement!==e)e.value=v}   /* ne jamais écraser ce que tu es en train de taper */
+function stats(){
+  const L=S.learned[sid]||[],l=lcount(sid),g=goal(),a=Math.max(1,Math.min(N,g.from)),b=Math.max(a,Math.min(N,g.to));
+  let d=0;for(let i=a-1;i<b;i++)if(L[i])d++;const pc=Math.round(d/(b-a+1)*100);
+  setIn("of",a);setIn("ot",b);$("og").textContent=`Aller au verset ${a}`;$("ob").style.width=pc+"%";
+  $("op").textContent=`Objectif : versets ${a} → ${b} · ${d}/${b-a+1} validés (${pc} %)`;
+  $("ss").innerHTML=`<div><b>${l}/${N}</b><br>versets validés de la sourate en cours</div><div><b>${Math.round(l/N*100)} %</b><br>taux de réussite de la sourate en cours</div><div><b>${Math.round(S.time/60)} min</b><br>aujourd’hui</div><div><b>${S.sessions}</b><br>sessions</div>`;
+}
+function stopCd(){clearInterval(cdt);$("cd").textContent=""}
+function stopFull(){stopAudio();full=false;paused=false;setFullBtn()}
+function go(i){if(i<0||i>=N)return;stopCd();if(full)stopFull();cur=i;reveal=false;hid=false;stage=1;S.last={s:sid,v:i};save();render();if(auto)playVerse(i,+$("rp").value)}
+function playFull(from){
+  stopCd();stopAudio();full=true;paused=false;const my=pid;info("");
+  const step=i=>{if(my!==pid)return;if(i>=N){full=false;setFullBtn();render();return}
+    cur=i;S.last={s:sid,v:i};save();render();preload(sid,i+2);playOne(sid,i+1,()=>step(i+1))};
+  render();
+  if(from===0&&showBsm())playOne(1,1,()=>step(0));else step(from);
+}
+function listen(){stopCd();reveal=false;render();playVerse(cur,1,()=>{let s=10;$("cd").textContent=`À toi de réciter… ${s} s`;cdt=setInterval(()=>{s--;if(s<=0){stopCd();reveal=true;render()}else $("cd").textContent=`À toi de réciter… ${s} s`},1000)})}
+function doReveal(){stopCd();reveal=true;render()}
+function setMode(m){mode=m;$("md").value=m;reveal=false;hid=false;stage=1;stopCd();if(full)stopFull();render()}
+
+/* ---------- Navigation ---------- */
+function showHome(){
+  stopCd();stopFull();$("study").hidden=true;$("home").hidden=false;renderHome();window.scrollTo(0,0);
+}
+async function openSurah(n,v){
+  stopCd();stopFull();
+  $("home").hidden=true;$("study").hidden=false;
+  const [cnt,arn,frn]=SUR[n-1];sid=n;
+  $("ttl").textContent="سورة "+arn;
+  $("sub").textContent=`Sourate ${frn} (${n}) · ${cnt} versets · récitation de Mahmoud Khalil Al-Hosari`;
+  $("sp").disabled=n<=1;$("sn").disabled=n>=114;
+  st.innerHTML=`<div class="sub">Chargement du texte…</div>`;$("cd").textContent="";
+  window.scrollTo(0,0);
+  try{V=await loadSurah(n)}catch(e){
+    st.innerHTML=`<div class="err">Impossible de charger le texte (connexion ?).</div><div class="row"><button class="p" id="rt">Réessayer</button></div>`;
+    $("rt").onclick=()=>openSurah(n,v);return}
+  if(sid!==n)return;
+  N=V.length;$("gv").max=N;$("of").max=N;$("ot").max=N;
+  cur=Math.min(Math.max(0,v||0),N-1);reveal=false;hid=false;stage=1;builtFull=0;S.last={s:n,v:cur};save();render();
+  if(auto)playVerse(cur,+$("rp").value);
+}
+const FIL={all:[1,114,"Toutes les sourates"],a:[67,114,"Al-Mulk → An-Nas"],b:[67,77,"Juz’ Tabarak (67–77)"],c:[78,114,"Juz’ ʿAmma (78–114)"],d:[1,66,"Sourates 1 à 66"]};
+let fil="all";
+function renderHome(){
+  let done=0,started=0,okl=[];for(let n=1;n<=114;n++){const c=lcount(n);if(c>0)started++;if(c===SUR[n-1][0]){done++;okl.push(`${n}. ${SUR[n-1][2]}`)}}
+  $("gs").innerHTML=`<div><b>${started}</b><br>sourates commencées</div><div><b>${done}/114</b><br>sourates validées</div><div><b>${Math.round(S.time/60)} min</b><br>aujourd’hui</div><div><b>${S.sessions}</b><br>sessions</div><div style="flex-basis:100%;border-top:1px solid var(--ln);padding-top:8px"><b>Sourates validées :</b> ${okl.length?okl.join(" · "):"aucune pour le moment"}</div>`;
+  const rs=$("rs");
+  if(S.last&&S.last.s){const [,,fr]=SUR[S.last.s-1];rs.hidden=false;rs.innerHTML=`Continuer : ${fr}, verset ${S.last.v+1} ? <button class="p" id="ry">Reprendre</button>`;$("ry").onclick=()=>openSurah(S.last.s,S.last.v)}else rs.hidden=true;
+  $("chips").innerHTML=Object.entries(FIL).map(([k,f])=>`<button data-f="${k}" aria-pressed="${k===fil}">${f[2]}</button>`).join("");
+  const q=base($("q").value.trim().toLowerCase());
+  const [a,b]=FIL[fil];let h="";
+  for(let n=a;n<=b;n++){
+    const [cnt,arn,fr]=SUR[n-1];
+    if(q&&!(String(n)===q||fr.toLowerCase().includes(q)||base(arn).includes(q)))continue;
+    const l=lcount(n),pc=Math.round(l/cnt*100);
+    h+=`<button class="sr${l===cnt?" done":""}" data-s="${n}"><span class="no">${n}</span><span><b>${fr}</b><small>${cnt} versets · ${l}/${cnt} validés</small></span><span class="ar">${arn}</span><i class="pr" style="width:${pc}%"></i></button>`;
+  }
+  $("list").innerHTML=h||`<p class="sub">Aucune sourate trouvée.</p>`;
+}
+
+/* ---------- Événements ---------- */
+$("list").onclick=e=>{const b=e.target.closest(".sr");if(b)openSurah(+b.dataset.s,0)};
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b){fil=b.dataset.f;renderHome()}};
+$("q").oninput=renderHome;
+$("hm").onclick=showHome;
+$("sp").onclick=()=>openSurah(sid-1,0);$("sn").onclick=()=>openSurah(sid+1,0);
+$("bn").onclick=()=>{if(mode==="test"||mode==="listen")reveal=false;go(cur+1)};$("bp").onclick=()=>go(cur-1);
+$("bv").onclick=()=>{if(full)stopFull();render();playVerse(cur,+$("rp").value)};
+$("br").onclick=()=>{if(full)stopFull();go(0)};
+$("bg").onclick=()=>{const n=parseInt($("gv").value);if(n>=1&&n<=N)go(n-1)};
+$("gv").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Enter")$("bg").click()});
+["of","ot"].forEach(id=>$(id).addEventListener("keydown",e=>e.stopPropagation()));
+$("md").onchange=e=>setMode(e.target.value);
+$("bs").onclick=doReveal;$("bl").onclick=listen;$("bh").onclick=()=>{hid=!hid;render()};
+$("bt").onclick=()=>{stage=stage%3+1;render()};
+$("bk").onclick=()=>{const L=S.learned[sid]||(S.learned[sid]=[]);L[cur]=!L[cur];save();render();pushLearned(sid,cur+1,!!L[cur])};
+async function pushLearned(s,v,val){
+  if(!CFG.canSave)return;
+  try{const r=await fetch(CFG.saveUrl,{method:"POST",headers:{"Content-Type":"application/json","X-CSRF-Token":CFG.csrf},body:JSON.stringify({surah:s,verse:v,learned:val})});
+    if(!r.ok)throw new Error(r.status)}catch(e){info("Sauvegarde impossible : ta progression n’a pas été enregistrée.")}
+}
+async function loadProgress(){
+  try{const r=await fetch(CFG.saveUrl);if(!r.ok)throw new Error(r.status);const d=await r.json();
+    S.learned={};for(const [s,vs] of Object.entries(d.learned||{})){const a=S.learned[+s]=[];vs.forEach(v=>a[v-1]=true)}
+    if(!$("home").hidden)renderHome();else if(sid)render()}catch(e){}
+}
+$("bf").onclick=()=>{
+  if(full&&!paused){A.pause();paused=true;setFullBtn();return}
+  if(full&&paused){paused=false;const p=A.play();if(p&&p.catch)p.catch(()=>{});setFullBtn();return}
+  playFull(cur);
+};
+function applyGoal(){
+  const g=goal();let a=parseInt($("of").value),b=parseInt($("ot").value);
+  if(!(a>=1))a=1;if(!(b>=1))b=N;a=Math.min(a,N);b=Math.min(Math.max(b,a),N);
+  g.from=a;g.to=b;save();$("of").value=a;$("ot").value=b;stats();return a;
+}
+["of","ot"].forEach(id=>{$(id).onchange=applyGoal;$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$(id).blur();applyGoal()}})});
+$("og").onclick=()=>go(applyGoal()-1);
+document.addEventListener("keydown",e=>{
+  if($("study").hidden||/INPUT|SELECT|TEXTAREA/.test((e.target||{}).tagName||""))return;
+  const k=e.code;
+  if(k==="Space"){e.preventDefault();if(full)return;if((mode==="test"||mode==="listen")&&!reveal)doReveal();else{reveal=false;go(cur+1)}}
+  else if(k==="ArrowLeft"||k==="Backspace"){e.preventDefault();go(cur-1)}
+  else if(k==="KeyR"&&!full){render();playVerse(cur,+$("rp").value)}
+  else if(k==="KeyH"){hid=!hid;render()}
+  else if(k==="KeyT")setMode(mode==="test"?"learn":"test");
+  else if(k==="KeyF"){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+});
+document.querySelectorAll("button").forEach(b=>b.addEventListener("keyup",e=>{if(e.code==="Space")e.preventDefault()}));
+function tog(id,fn){const b=$(id);b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);fn(on)}}
+tog("tn",on=>document.body.classList.toggle("hn",on));tog("th",on=>{hideOld=on;render()});
+tog("ta",on=>{auto=on});tog("tm",on=>{$("coran").classList.toggle("night",on)});
+setInterval(()=>{if(!document.hidden){S.time++;if(S.time%10===0)save();if(!$("study").hidden)stats()}},1000);
+addEventListener("pagehide",save);
+renderHome();
+if(!CFG.canSave)$("teachnote").hidden=false;
+loadProgress();
+
+</script>
+{% endblock %}
