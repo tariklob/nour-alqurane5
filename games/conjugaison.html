@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1446">
+<title>تصريف الأفعال · La conjugaison arabe</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1446;--pan:#2b2070;--ink:#fff;--mut:#b9b2e6;--gold:#ffc53d;--teal:#2dd4bf;--pink:#ff5d8f;--ok:#22c55e;--ko:#ef4444;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:600 16px/1.35 "Baloo 2",system-ui,sans-serif}
+body{background:radial-gradient(circle at 50% 0,#4a2ca8 0,#1b1446 55%) fixed;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;unicode-bidi:isolate}
+#app{max-width:600px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));min-height:100vh;display:flex;flex-direction:column}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.logo{font:700 64px/1.2 Amiri,serif;color:var(--gold);text-shadow:0 0 28px #ffc53d88;direction:rtl}
+.brand{font:800 26px "Baloo 2";margin-top:-6px}.tag{color:var(--mut);margin:0}
+h2{margin:0;font:800 26px "Baloo 2"}
+.b{border:0;border-radius:18px;padding:12px 22px;min-width:230px;font:800 19px "Baloo 2";color:#1b1446;background:var(--gold);box-shadow:0 5px 0 #b8860b}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 #b8860b}
+.b.s{background:#ffffff26;color:var(--ink);box-shadow:0 5px 0 #0004}.b.big{font-size:24px;padding:15px 30px}
+.top{display:flex;align-items:center;gap:8px;font-size:20px}
+.top .sp{flex:1}.top button{border:0;border-radius:12px;background:#ffffff26;padding:4px 11px;font-size:17px}
+#sc{font:800 26px "Baloo 2";color:var(--gold)}
+.bar{height:8px;background:#ffffff24;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+.tbar i{background:var(--pink);transition:none}
+.lvt{text-align:center;color:var(--mut);font-size:14px}
+.card{background:#ffffff1a;border:2px solid #ffffff2e;border-radius:22px;padding:16px 14px;text-align:center;margin:8px 0}
+.fr{font:700 19px/1.3 "Baloo 2";color:#fff}
+.sent{font-size:38px;line-height:1.9;margin:4px 0}
+.blank{display:inline-block;min-width:78px;border-bottom:4px dashed var(--gold);color:var(--gold);margin:0 4px;line-height:1.2;vertical-align:baseline;text-align:center}
+.hl{color:var(--gold);text-shadow:0 0 14px #ffc53d88}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+.opts button{border:0;border-radius:18px;background:var(--pan);padding:8px 6px 6px;box-shadow:0 5px 0 #0005;min-height:74px;transition:transform .1s}
+.opts button:active{transform:translateY(3px)}
+.opts .a{display:block;font:700 36px/1.4 Amiri,serif;direction:rtl}.opts small{display:block;font:600 13px "Baloo 2";color:var(--gold)}
+.opts button.ok{background:var(--ok)!important;animation:pop .4s}.opts button.ko{background:var(--ko)!important;animation:shk .4s}.opts button:disabled{opacity:.55}.opts button.ok:disabled{opacity:1}
+@keyframes pop{50%{transform:scale(1.07)}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{border-radius:20px;padding:12px 14px;margin-top:10px;text-align:center;border:2px solid}
+.fb.ok{background:#22c55e26;border-color:var(--ok)}.fb.ko{background:#ef444426;border-color:var(--ko)}
+.fb h3{margin:0 0 4px;font:800 20px "Baloo 2"}.fb .ar{font-size:32px;line-height:1.8}.fb p{margin:4px 0;color:var(--mut)}
+.fb .row{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.fb .row button{border:0;border-radius:14px;padding:9px 18px;font:800 17px "Baloo 2";background:#ffffff2a}.fb .row .nx{background:var(--gold);color:#1b1446}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.g3 button{border:0;border-radius:18px;background:var(--pan);padding:10px 4px;box-shadow:0 5px 0 #0005;font:800 18px "Baloo 2"}
+.g3 button .a{display:block;font:700 34px/1.4 Amiri,serif;direction:rtl}.g3 button small{display:block;font-size:12.5px;color:var(--gold)}
+.g3 button:disabled{opacity:.35}
+.lv{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lv button{border:0;border-radius:16px;background:var(--pan);padding:10px 8px;text-align:left;box-shadow:0 4px 0 #0005}
+.lv button b{display:block;font-size:17px}.lv button small{color:var(--mut);font-size:13px}.lv button:disabled{opacity:.35}
+.st{font-size:46px;letter-spacing:6px}.st i{font-style:normal;display:inline-block;animation:pp .5s both}@keyframes pp{from{transform:scale(0) rotate(-60deg)}60%{transform:scale(1.5)}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.tabs button{border:0;background:#ffffff1c;font:800 15px "Baloo 2";padding:6px 14px;border-radius:99px}.tabs .on{background:var(--gold);color:#1b1446}
+.big-ar{font:700 96px/1.3 Amiri,serif;color:var(--gold);direction:rtl;text-shadow:0 0 26px #ffc53d66}
+.ex{background:#ffffff14;border-radius:16px;padding:8px 12px;margin:8px 0;text-align:center}.ex .ar{font-size:30px;line-height:1.8}.ex p{margin:0;color:var(--mut);font-size:15px}
+.ex button{border:0;background:#ffffff26;border-radius:10px;padding:3px 10px;margin-top:2px}
+.rule{background:#ffc53d22;border:2px solid #ffc53d66;border-radius:16px;padding:10px 12px;font-size:15px;text-align:left;width:100%}
+.tip{background:#2dd4bf22;border-radius:14px;padding:8px 12px;text-align:left;font-size:15px;width:100%}
+#tt{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#000b;border-radius:16px;padding:8px 18px;font:800 22px "Baloo 2";opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;z-index:9}#tt.on{opacity:1}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8;width:100%;height:100%}
+@media(max-height:700px){.sent{font-size:32px}.opts button{min-height:62px}}
+.h3{margin:10px 0 2px;font:800 18px "Baloo 2";color:var(--gold);align-self:flex-start}.vl{width:100%}.vr{display:flex;gap:6px;align-items:center;background:#ffffff14;border-radius:12px;padding:6px 10px;margin:5px 0}.vr .t{flex:1;font-size:22px;line-height:1.6;text-align:right}.vr .act{display:flex;gap:5px;flex:none}.vr button{border:0;background:#ffffff26;border-radius:10px;padding:5px 9px;font-size:15px}.wf{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center}input{font:700 18px "Baloo 2";text-align:center;border-radius:14px;border:2px solid #ffffff44;background:#ffffff18;color:var(--ink);padding:10px}.wch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}.wch button{border:0;border-radius:12px;background:var(--pan);padding:6px 12px;font-size:26px;box-shadow:0 4px 0 #0005}.wch button:active{background:var(--gold);color:#1b1446}.vb{font-size:54px;line-height:1.5;color:var(--gold);cursor:pointer}.fr.sm{font-size:15px;color:var(--mut)}.pn{font:700 22px 'Baloo 2';background:#ffffff1f;border-radius:14px;display:inline-block;padding:4px 14px;margin-top:6px}.pn .ar{font-size:32px}
+.opts .tl{display:block;font:800 20px/1.4 'Baloo 2'}.opts button small{color:var(--gold)}
+.tip{background:#2dd4bf22;border-radius:14px;padding:8px 12px;text-align:left;font-size:15px;width:100%;margin:6px 0}
+.tbl{width:100%}.tbl>div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#ffffff14;border-radius:12px;padding:6px 12px;margin:5px 0}.tbl .pp{text-align:left}.tbl .pp small{color:var(--mut)}.tbl .ff{font-size:28px;cursor:pointer}
+.h3{margin:10px 0 2px;font:800 18px "Baloo 2";color:var(--gold);align-self:flex-start}.vl{width:100%}.vr{display:flex;gap:6px;align-items:center;background:#ffffff14;border-radius:12px;padding:6px 10px;margin:5px 0}.vr .t{font-size:24px;min-width:90px}.vr .fr2{flex:1;text-align:left}.vr button{border:0;background:#ffffff26;border-radius:10px;padding:5px 9px;font-size:15px}
+.wf{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center}input{font:700 18px "Baloo 2";text-align:center;border-radius:14px;border:2px solid #ffffff44;background:#ffffff18;color:var(--ink);padding:10px}
+.fb .row button#recb{background:#ffffff2a}</style></head><body>
+<div id="app"></div><div id="tt"></div><canvas id="cf"></canvas>
+<script>window.JARR_CFG=/*__JARR_CFG__*/null;</script>
+<script>
+const CFG=window.JARR_CFG||null;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pick=a=>a[Math.random()*a.length|0],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Sauvegarde ---------- */
+const LSK='conj-v1'+(CFG?'-u'+CFG.uid:'');
+let SV={cv:[],mv:1,cur:0,st:{},best:0,rate:.85,eng:'auto',chr:1};try{Object.assign(SV,JSON.parse(localStorage.getItem(LSK)||'{}'))}catch(e){}
+if(CFG)SV.cv=[];
+const save=()=>{try{const o=Object.assign({},SV);if(CFG)delete o.cv;localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}};
+let REC={};if(!CFG)try{REC=JSON.parse(localStorage.getItem('conj-rec')||'{}')}catch(e){}
+const saveRec=()=>{if(CFG)return;try{localStorage.setItem('conj-rec',JSON.stringify(REC))}catch(e){toast('Mémoire pleine : supprime des enregistrements')}};
+const stars=()=>Object.values(SV.st).reduce((a,b)=>a+(b|0),0);
+
+/* ---------- Voix : voix neuronale du système, sinon voix naturelle en ligne, sinon voix de l'appareil ---------- */
+let AC,mute=false,curA=null,sayId=0;const AUD={};
+const au=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){}};
+const tn=(f,d=.15,ty='sine',v=.15,at=0)=>{if(!AC||mute)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)};
+const SFX={ok:()=>[523,659,784].forEach((f,i)=>tn(f,.16,'triangle',.16,i*.07)),bad:()=>{tn(260,.3,'sawtooth',.12);tn(150,.3,'square',.06,.08)},up:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,.24,'triangle',.18,i*.1))};
+const arV=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){return[]}};
+const rk=v=>(/natural|neural|online/i.test(v.name)?8:0)+(/google/i.test(v.name)?6:0)+(/siri|enhanced|premium|majed|maged|tarik|hamed|zariyah|laila|hoda|naayf|salma|shakir/i.test(v.name)?4:0)+(/compact|espeak/i.test(v.name)?-5:0)+(/ar[-_]SA/i.test(v.lang)?1:0)+(v.localService?0:1);
+const bestV=()=>arV().sort((x,y)=>rk(y)-rk(x))[0];
+const stopSay=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}if(curA){try{curA.pause()}catch(e){}curA=null}};
+function sysSay(t,id){if(!window.speechSynthesis)return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t),v=bestV();u.lang='ar-SA';u.rate=SV.rate;if(v){u.voice=v;u.lang=v.lang}window.__u=u;setTimeout(()=>{if(id!==sayId)return;try{s.resume();s.speak(u)}catch(e){}},70)}catch(e){}}
+function netSay(t,id){let a=AUD[t];if(!a){a=new Audio();a.preload='auto';a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t);AUD[t]=a}
+ let done=0;const fb=()=>{if(done||id!==sayId)return;done=1;delete AUD[t];sysSay(t,id)};a.onerror=fb;a.onended=()=>{done=1};try{a.currentTime=0}catch(e){}
+ a.playbackRate=SV.rate<.7?.82:SV.rate>.95?1.12:1;a.preservesPitch=true;curA=a;const p=a.play();if(p&&p.catch)p.catch(fb);setTimeout(()=>{if(!done&&id===sayId&&a.paused&&a.currentTime===0)fb()},2500)}
+function playRec(t){const a=new Audio(REC[t]);a.playbackRate=SV.rate<.7?.85:SV.rate>.95?1.1:1;a.preservesPitch=true;curA=a;a.onerror=()=>{if(curA===a){const o=REC[t];delete REC[t];say(t);REC[t]=o}};const p=a.play();if(p&&p.catch)p.catch(()=>{})}
+function say(t){if(mute)return;stopSay();if(SV.mv!==0&&REC[t])return playRec(t);const id=sayId,v=bestV(),good=v&&rk(v)>=8;if(SV.eng=='sys'||(SV.eng=='auto'&&good)||navigator.onLine===false)return sysSay(t,id);netSay(t,id)}
+let tto;const toast=m=>{const t=$('#tt');t.textContent=m;t.className='on';clearTimeout(tto);tto=setTimeout(()=>t.className='',1400)};
+
+/* ---------- Confettis ---------- */
+const cf=$('#cf'),cx=cf.getContext('2d');let parts=[],raf=0;
+function confetti(n=70){cf.width=innerWidth;cf.height=innerHeight;for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,h:Math.random()*360,l:1});if(!raf)raf=requestAnimationFrame(cfl)}
+function cfl(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.l-=.014;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle='hsl('+p.h+' 90% 60%)';cx.fillRect(p.x,p.y,8,8)});parts=parts.filter(p=>p.l>0);raf=parts.length?requestAnimationFrame(cfl):0;if(!raf)cx.clearRect(0,0,cf.width,cf.height)}
+
+/* ---------- Données : conjugaison (verbes réguliers à trois lettres) ---------- */
+const FA='َ',KA='ِ',DA='ُ',SU='ْ',SH='ّ';
+const PRON=[['🧑','هُوَ','il'],['🧑🧑','هُمَا','eux deux'],['🧑🧑🧑','هُمْ','ils'],['👧','هِيَ','elle'],['👧👧','هُمَا','elles deux'],['👧👧👧','هُنَّ','elles'],['👉🧑','أَنْتَ','tu'],['👉🧑👧','أَنْتُمَا','vous deux'],['👉🧑🧑🧑','أَنْتُمْ','vous'],['👉👧','أَنْتِ','tu (f)'],['👉👧👧👧','أَنْتُنَّ','vous (f)'],['🙂','أَنَا','je'],['👨‍👩‍👧‍👦','نَحْنُ','nous']];
+const VOW={u:DA,a:FA,i:KA};
+function past(a,b,c){const s=a+FA+b+FA+c;return [s+FA,s+FA+'ا',s+DA+'وا',s+FA+'ت'+SU,s+FA+'ت'+FA+'ا',s+SU+'ن'+FA,s+SU+'ت'+FA,s+SU+'ت'+DA+'م'+FA+'ا',s+SU+'ت'+DA+'م'+SU,s+SU+'ت'+KA,s+SU+'ت'+DA+'ن'+SH+FA,s+SU+'ت'+DA,s+SU+'ن'+FA+'ا']}
+function present(a,b,c,v){const core=a+SU+b+v+c,pre=['ي','ي','ي','ت','ت','ي','ت','ت','ت','ت','ت','أ','ن'],dual=FA+'ا'+'ن'+KA,
+ end=[DA,dual,DA+'و'+'ن'+FA,DA,dual,SU+'ن'+FA,DA,dual,DA+'و'+'ن'+FA,KA+'ي'+'ن'+FA,SU+'ن'+FA,DA,DA];return pre.map((p,i)=>p+FA+core+end[i])}
+function imperative(a,b,c,v){const core='ا'+(v==DA?DA:KA)+a+SU+b+v+c,e={6:SU,7:FA+'ا',8:DA+'وا',9:KA+'ي',10:SU+'ن'+FA};return Array.from({length:13},(_,i)=>e[i]!==undefined?core+e[i]:null)}
+const TEN=[{k:'Passé',ar:'الماضي',fr:'Passé',tip:'Au passé, on change la FIN du verbe selon la personne : كَتَبْتُ (j’ai écrit), كَتَبُوا (ils ont écrit).'},
+{k:'Présent',ar:'المضارع',fr:'Présent',tip:'Au présent, on ajoute une lettre au DÉBUT (ي، ت، أ، ن) et on change la fin : يَكْتُبُ، أَكْتُبُ.'},
+{k:'Impératif',ar:'الأمر',fr:'Impératif',tip:'L’ordre se donne seulement à « tu » et « vous » : اُكْتُبْ (écris !).'}];
+function mkVerb(r,vw,fr,custom){const [a,b,c]=[...r],v=VOW[vw];return {r,vw,fr,custom:!!custom,base:past(a,b,c)[0],f:[past(a,b,c),present(a,b,c,v),imperative(a,b,c,v)]}}
+const BASEV=[['كتب','u','écrire'],['فتح','a','ouvrir'],['درس','u','étudier'],['ذهب','a','aller'],['شرب','a','boire'],['فهم','a','comprendre'],['خرج','u','sortir'],['دخل','u','entrer'],['جلس','i','s’asseoir'],['حمل','i','porter'],['رسم','u','dessiner'],['نظر','u','regarder']];
+const VERBS=BASEV.map(x=>mkVerb(...x)),CUST=[];
+const allV=()=>VERBS.concat(CUST);
+const NL=8;
+const ALLP=[...Array(13).keys()],EASYP=[0,3,11,12];
+const LV=[
+{t:'Le passé : il, elle, je, nous',d:'الماضي',m:'f',te:[0],p:EASYP,n:8},
+{t:'Le passé : toutes les personnes',d:'الماضي',m:'f',te:[0],p:ALLP,n:10},
+{t:'Le présent : il, elle, je, nous',d:'المضارع',m:'f',te:[1],p:EASYP,n:8},
+{t:'Le présent : toutes les personnes',d:'المضارع',m:'f',te:[1],p:ALLP,n:10},
+{t:'L’impératif',d:'الأمر · tu et vous',m:'f',te:[2],p:[6,7,8,9,10],n:8},
+{t:'Quel temps ?',d:'Reconnais passé, présent, impératif',m:'t',te:[0,1,2],p:ALLP,n:10},
+{t:'Qui fait l’action ?',d:'Trouve le pronom (chrono)',m:'p',te:[0,1],p:ALLP,n:10,tm:12},
+{t:'Maître de la conjugaison',d:'Tout mélangé · chrono',m:'f',te:[0,1,2],p:ALLP,n:12,tm:12},
+{t:'Verbes du professeur',d:'Tes propres verbes',m:'f',te:[0,1,2],p:ALLP,n:10,custom:1}];
+
+/* ---------- Affichage ---------- */
+const app=$('#app');let G=null,TM=0,TB={v:0,t:0},VW='u';
+const hlForm=it=>{const {v,t,f}=it,r=[...v.r],vv=VOW[v.vw];
+ if(t==0){const st=r[0]+FA+r[1]+FA+r[2];return f.startsWith(st)?esc(st)+'<span class="hl">'+esc(f.slice(st.length))+'</span>':esc(f)}
+ if(t==1){const c=r[0]+SU+r[1]+vv+r[2],n=2+c.length;return '<span class="hl">'+esc(f.slice(0,2))+'</span>'+esc(f.slice(2,n))+'<span class="hl">'+esc(f.slice(n))+'</span>'}
+ const n=2+(r[0]+SU+r[1]+vv+r[2]).length;return esc(f.slice(0,n))+'<span class="hl">'+esc(f.slice(n))+'</span>'};
+const pn=p=>`${PRON[p][0]} <span class="ar">${PRON[p][1]}</span> <small>(${PRON[p][2]})</small>`;
+
+/* ---------- Écrans ---------- */
+function home(){clearInterval(TM);G=null;stopSay();const staff=!CFG||CFG.teacher;
+ app.innerHTML=`<div class="center"><div class="logo">تَصْرِيفُ الْأَفْعَالِ</div><div class="brand">La conjugaison arabe</div><p class="tag">Passé · présent · impératif<br><span class="ar" style="font-size:22px">كَتَبَ · يَكْتُبُ · اُكْتُبْ</span></p><p class="tag">⭐ ${stars()} · 🏆 ${SV.best}</p>
+<button class="b big" data-a="play" data-v="${Math.min(SV.cur,NL-1)}">▶ Jouer · niveau ${Math.min(SV.cur,NL-1)+1}</button><button class="b s" data-a="tables">📖 Tableaux de conjugaison</button><button class="b s" data-a="levels">🗺 Niveaux</button>${staff?`<button class="b s" data-a="verbs">✏️ ${CFG?'Verbes de la classe':'Mes verbes'}</button>`:(CUST.length?'<button class="b s" data-a="play" data-v="8">⭐ Verbes du professeur</button>':'')}<button class="b s" data-a="set">⚙ Voix et réglages</button></div>`}
+function tables(){const v=allV()[TB.v]||allV()[0],t=TEN[TB.t];
+ app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>📖 Tableaux</h2><div class="tabs">${allV().map((x,i)=>`<button class="${i==TB.v?'on':''}" data-a="tbv" data-v="${i}"><span class="ar" style="font-size:22px">${x.base}</span></button>`).join('')}</div><p class="fr">${v.fr}</p>
+ <div class="tabs">${TEN.map((x,i)=>`<button class="${i==TB.t?'on':''}" data-a="tbt" data-v="${i}">${x.fr} · <span class="ar">${x.ar}</span></button>`).join('')}</div><div class="tip">💡 ${t.tip}</div>
+ <div class="tbl">${PRON.map((p,i)=>v.f[TB.t][i]?`<div><span class="pp">${p[0]} <span class="ar">${p[1]}</span> <small>${p[2]}</small></span><span class="ar ff" data-a="say" data-t="${esc(v.f[TB.t][i])}">${hlForm({v,t:TB.t,f:v.f[TB.t][i]})} 🔊</span></div>`:'').join('')}</div></div>`}
+function levels(){app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>🗺 Niveaux</h2><div class="lv">${LV.map((l,i)=>{const lock=l.custom?!CUST.length:i>SV.cur;return `<button data-a="play" data-v="${i}" ${lock?'disabled':''}><b>${lock?'🔒':(l.custom?'⭐':i+1+'.')} ${l.custom&&CFG&&!CFG.teacher?'Verbes du professeur':l.t}</b><small>${l.custom&&!CUST.length?(CFG&&!CFG.teacher?'Ton professeur n’a pas encore ajouté de verbe':'Ajoute d’abord un verbe'):l.d}</small><br>${'⭐'.repeat(SV.st[i]|0)||(!lock?'·':'')}</button>`}).join('')}</div></div>`}
+function settings(back){const T=(a,l,c)=>`<div class="tabs">${l.map(x=>`<button class="${c==x[0]?'on':''}" data-a="${a}" data-v="${x[0]}" data-b="${back}">${x[1]}</button>`).join('')}</div>`;
+ app.innerHTML=`<div class="top"><button data-a="${back=='pause'?'resume':'home'}">←</button><span class="sp"></span></div><div class="center"><h2>${back=='pause'?'⏸ Pause':'⚙ Réglages'}</h2>
+ <p class="tag">Vitesse de la voix</p>${T('rate',[[.6,'🐢 Lente'],[.85,'Normale'],[1,'🐇 Rapide']],SV.rate)}
+ <p class="tag">Chrono (niveaux chronométrés)</p>${T('chr',[[1,'Avec chrono'],[2,'Chrono long'],[0,'Sans chrono']],SV.chr)}
+ <p class="tag">Utiliser la voix enregistrée du professeur</p>${T('mv',[[1,'Oui'],[0,'Non']],SV.mv===0?0:1)}<p class="tag">Voix arabe (synthèse)</p>${T('eng',[['auto','✨ Auto'],['net','🌐 En ligne'],['sys','📱 Appareil']],SV.eng)}
+ <button class="b s" data-a="say" data-t="كَتَبَ، يَكْتُبُ، اُكْتُبْ">▶ Tester la voix</button>${back=='pause'?'<button class="b big" data-a="resume">▶ Reprendre</button><button class="b s" data-a="home">🏠 Quitter</button>':''}</div>`}
+
+/* ---------- Jeu ---------- */
+function itemsFor(L){const V=L.custom?CUST:allV(),out=[];V.forEach(v=>L.te.forEach(t=>L.p.forEach(p=>{const f=v.f[t][p];if(!f)return;if(L.m=='p'&&v.f[t].filter(x=>x===f).length>1)return;out.push({v,t,p,f})})));return out}
+function newGame(n){clearInterval(TM);const L=LV[n],pool=shuf(itemsFor(L));if(!pool.length)return;G={n,L,q:pool.slice(0,L.n),i:0,lives:3,score:0,combo:0,errs:0,paused:0,ans:0};question()}
+const tmax=()=>{const t=G.L.tm;return t&&SV.chr?t*(SV.chr==2?2:1):0};
+function question(){const g=G,L=g.L,it=g.q[g.i],{v,t,p,f}=it;g.it=it;g.ans=0;let top,opts;
+ if(L.m=='f'){const dp=L.p.length>=4?L.p:ALLP,ds=shuf([...new Set(dp.map(i=>v.f[t][i]).filter(x=>x&&x!==f))]).slice(0,3);opts=shuf([{h:`<span class="a">${esc(f)}</span>`,ok:1},...ds.map(x=>({h:`<span class="a">${esc(x)}</span>`,ok:0}))]);
+  top=`<div class="fr sm">Conjugue le verbe</div><div class="ar vb" data-a="say" data-t="${esc(v.base)}">${v.base}</div><div class="fr">${v.fr} · ${TEN[t].fr} <span class="ar">${TEN[t].ar}</span></div><div class="pn">${pn(p)}</div>`}
+ else if(L.m=='t'){opts=TEN.map((x,i)=>({h:`<span class="tl">${x.fr}</span><small class="ar" style="font-size:20px">${x.ar}</small>`,ok:i==t}));
+  top=`<div class="fr sm">Quel est le temps de ce verbe ?</div><div class="ar vb" data-a="say" data-t="${esc(f)}">${f} 🔊</div><div class="fr">${v.fr}</div>`}
+ else{const ps=shuf(ALLP.filter(i=>i!=p&&(PRON[i][1]!=PRON[p][1]||PRON[i][2]!=PRON[p][2]))).slice(0,3);opts=shuf([p,...ps]).map(i=>({h:`<span class="a" style="font-size:30px">${PRON[i][1]}</span><small>${PRON[i][0]} ${PRON[i][2]}</small>`,ok:i==p}));
+  top=`<div class="fr sm">Qui fait l’action ?</div><div class="ar vb" data-a="say" data-t="${esc(f)}">${f} 🔊</div><div class="fr">${v.fr} · ${TEN[t].fr}</div>`}
+ g.opts=opts;
+ app.innerHTML=`<div class="top"><button data-a="home" title="Accueil">🏠</button><span>${'❤️'.repeat(g.lives)}${'🖤'.repeat(3-g.lives)}</span><span class="sp"></span><span id="sc">${g.score}</span><button data-a="pause">⏸ Pause</button></div>
+ <div class="lvt">Niveau ${g.n+1} · ${L.custom&&CFG&&!CFG.teacher?'Verbes du professeur':L.t} · ${g.i+1}/${g.q.length}</div><div class="bar"><i style="width:${g.i/g.q.length*100}%"></i></div>${tmax()?'<div class="bar tbar"><i id="tb" style="width:100%"></i></div>':''}
+ <div class="card">${top}</div><div class="opts">${opts.map((o,i)=>`<button data-a="pickp" data-v="${i}">${o.h}</button>`).join('')}</div><div id="fb"></div>`;
+ clearInterval(TM);const T=tmax();if(T){g.t=T;TM=setInterval(()=>{if(g.paused||g.ans)return;g.t-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,g.t/T*100)+'%';if(g.t<=0){clearInterval(TM);answer(-1)}},100)}}
+function recBtn(){const t=G&&G.it?G.it.f:'';return `<button id="recb" data-a="rec">${MRK===t?'⏹ Arrêter':'🎤 Ma voix'}${REC[t]?' ✓':''}</button>`}
+function answer(i){const g=G;if(g.ans)return;g.ans=1;clearInterval(TM);const it=g.it,okk=i>=0&&g.opts[i].ok;
+ document.querySelectorAll('.opts button').forEach((b,k)=>{b.disabled=true;if(g.opts[k].ok)b.classList.add('ok');else if(k==i)b.classList.add('ko')});
+ if(okk){g.combo++;const T=tmax(),bonus=T?Math.round(50*g.t/T):30,pts=Math.round((100+bonus)*(1+Math.min(g.combo-1,4)*.2)/10)*10;g.score+=pts;SFX.ok();toast('+'+pts+(g.combo>2?'  🔥 ×'+g.combo:''));confetti(24)}else{g.lives--;g.combo=0;g.errs++;SFX.bad()}
+ $('#sc').textContent=g.score;const last=g.lives<=0||g.i>=g.q.length-1,{v,t,p}=it;
+ $('#fb').innerHTML=`<div class="fb ${okk?'ok':'ko'}"><h3>${okk?pick(['✅ Bravo !','✅ Excellent !','✅ Très bien !']):(i<0?'⏱ Trop lent !':'❌ Pas tout à fait')}</h3><div class="ar">${hlForm(it)}</div><p>${pn(p)} · ${TEN[t].fr} · ${v.fr}</p><p>💡 ${TEN[t].tip}</p><div class="row"><button data-a="re">🔊</button>${CFG&&CFG.teacher?recBtn():''}<button class="nx" data-a="next">${last?'Terminer ▶':'Suivant ▶'}</button></div></div>`;
+ $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});say(it.f)}
+function next(){const g=G;if(g.lives<=0)return lose();g.i++;if(g.i>=g.q.length)return win();question()}
+function win(){const g=G,s=g.errs==0?3:g.errs<=2?2:1;SV.st[g.n]=Math.max(SV.st[g.n]|0,s);if(!g.L.custom)SV.cur=Math.max(SV.cur,g.n+1);SV.best=Math.max(SV.best,g.score);save();SFX.up();confetti(160);const nx=!g.L.custom&&g.n+1<NL;
+ app.innerHTML=`<div class="center"><h2>Niveau ${g.n+1} réussi !</h2><div class="st">${[1,2,3].map(i=>`<i style="animation-delay:${i*.2}s">${i<=s?'⭐':'☆'}</i>`).join('')}</div><p class="tag">Score : <b style="color:var(--gold)">${g.score}</b> · Record : ${SV.best}</p>${nx?`<button class="b big" data-a="play" data-v="${g.n+1}">Niveau suivant ▶</button>`:'<p class="fr">🏆 Bravo, tu sais conjuguer !</p>'}<button class="b s" data-a="play" data-v="${g.n}">↻ Rejouer</button><button class="b s" data-a="tables">📖 Revoir les tableaux</button><button class="b s" data-a="home">🏠 Accueil</button></div>`}
+function lose(){const g=G;SV.best=Math.max(SV.best,g.score);save();app.innerHTML=`<div class="center"><div class="logo" style="font-size:56px">💔</div><h2>Presque !</h2><p class="tag">Score : <b style="color:var(--gold)">${g.score}</b><br>Relis les tableaux puis réessaie.</p><button class="b big" data-a="play" data-v="${g.n}">↻ Recommencer</button><button class="b s" data-a="tables">📖 Revoir les tableaux</button><button class="b s" data-a="home">🏠 Accueil</button></div>`}
+
+/* ---------- Mes verbes + voix du professeur ---------- */
+let MR=null,MRK=null;
+const apiPost=(base,path,body)=>fetch(base+path,{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':CFG.csrf,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok?r.json():Promise.reject(r));
+const AUDIO=()=>CFG?(CFG.audio||CFG.api):'';
+function upload(t,bl){toast('Envoi de ta voix…');const f=new FormData();f.append('k',t);f.append('file',bl,'voix');
+ fetch(AUDIO()+'/audio',{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':CFG.csrf},body:f}).then(r=>r.ok?r.json():Promise.reject(r)).then(j=>{REC[t]=AUDIO()+'/audio?k='+encodeURIComponent(t)+'&v='+j.v;MR=null;MRK=null;recRefresh();toast('Voix enregistrée pour tous les élèves ✓')}).catch(()=>{MR=null;MRK=null;recRefresh();toast('Échec de l’envoi : vérifie ta connexion')})}
+function recRefresh(){const b=$('#recb');if(b&&G&&G.it)b.outerHTML=recBtn()}
+async function toggleRec(t){if(MR&&MRK===t){MR.stop();return}if(MR)MR.stop();stopSay();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[],mr=new MediaRecorder(st);MR=mr;MRK=t;mr.ondataavailable=e=>ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(ch,{type:mr.mimeType||'audio/webm'});if(CFG){upload(t,bl);return}
+   const fr=new FileReader();fr.onload=()=>{REC[t]=fr.result;saveRec();MR=null;MRK=null;recRefresh();toast('Voix enregistrée ✓')};fr.readAsDataURL(bl)};
+  mr.start();recRefresh();setTimeout(()=>{if(MR===mr)mr.stop()},6000)}catch(e){MR=null;MRK=null;recRefresh();toast('Micro indisponible : ouvre le jeu dans ton navigateur et autorise le micro')}}
+const BAD=/[اأإآوىيءؤئة]/;
+function checkRoot(r){if(!/^[ء-ي]{3}$/.test(r))return 'Écris exactement 3 lettres arabes (la racine)';if(BAD.test(r))return 'Verbes réguliers seulement : sans ا و ي ء ة dans la racine';if(r[1]==r[2])return 'Pas de verbe à lettre doublée (2e = 3e lettre)';return ''}
+function verbsScreen(){app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>✏️ ${CFG?'Verbes de la classe':'Mes verbes'}</h2><p class="tag">Ajoute un verbe régulier à 3 lettres : le jeu fabrique tout seul les 3 temps.<br>Au dernier niveau et dans les tableaux, tes élèves le retrouvent.</p>
+ <div class="wf"><input id="vr" class="ar" dir="rtl" maxlength="3" placeholder="الجذر : كتب" style="width:100%;font-size:26px"><p class="tag" style="margin:0">Voyelle du présent (ex. يَكْتُبُ → ـُ)</p><div class="tabs" id="vw">${[['u','ـُ  (يَكْتُبُ)'],['a','ـَ  (يَفْتَحُ)'],['i','ـِ  (يَجْلِسُ)']].map(x=>`<button class="${VW==x[0]?'on':''}" data-a="vow" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <input id="vf" placeholder="Traduction (ex. écrire)" style="width:100%"><button class="b s" data-a="vprev">👁 Voir le résultat</button><div id="vpv" class="tip" hidden></div><button class="b" data-a="vadd">＋ Ajouter le verbe</button></div>
+ <h3 class="h3">Verbes ajoutés (${CUST.length})</h3><div class="vl">${CUST.length?CUST.map((v,i)=>`<div class="vr"><span class="ar t">${v.base}</span><span class="fr2">${esc(v.fr)}</span><span class="act"><button data-a="vdel" data-v="${i}">🗑</button></span></div>`).join(''):'<p class="tag">Aucun verbe pour le moment.</p>'}</div></div>`}
+function vprev(){const r=($('#vr').value||'').trim(),e=checkRoot(r),b=$('#vpv');if(e){toast(e);return null}const v=mkVerb(r,VW,'');b.hidden=false;b.innerHTML=`<span class="ar" style="font-size:26px">${v.f[0][0]} · ${v.f[1][0]} · ${v.f[2][6]}</span><br><small>passé (il) · présent (il) · impératif (tu). Vérifie que c’est correct avant d’ajouter.</small>`;return v}
+function vadd(){const v=vprev(),fr=($('#vf').value||'').trim();if(!v)return;if(!fr){toast('Écris la traduction');return}if(allV().some(x=>x.r==v.r)){toast('Ce verbe existe déjà');return}if(CUST.length>=100){toast('100 verbes maximum');return}
+ const done=()=>{CUST.push(mkVerb(v.r,VW,fr,1));if(!CFG){SV.cv=CUST.map(x=>({r:x.r,vw:x.vw,fr:x.fr}));save()}verbsScreen();toast('Verbe ajouté ✓')};
+ if(CFG)apiPost(CFG.api,'/verb',{r:v.r,vw:VW,fr}).then(done).catch(()=>toast('Échec de l’enregistrement : réessaie'));else done()}
+function vdel(i){const v=CUST[i];if(!v)return;const fin=()=>{CUST.splice(i,1);if(!CFG){SV.cv=CUST.map(x=>({r:x.r,vw:x.vw,fr:x.fr}));save()}verbsScreen()};if(CFG)apiPost(CFG.api,'/verb/delete',{r:v.r}).then(fin).catch(()=>toast('Échec : réessaie'));else fin()}
+function loadServer(){fetch(CFG.api+'/verbs',{credentials:'same-origin'}).then(r=>r.json()).then(d=>{CUST.length=0;(d.verbs||[]).forEach(x=>CUST.push(mkVerb(x.r,x.vw,x.fr,1)));if(!G&&app.querySelector('.logo'))home()}).catch(()=>{});
+ fetch(AUDIO()+'/data',{credentials:'same-origin'}).then(r=>r.json()).then(d=>{REC={};(d.audio||[]).forEach(a=>REC[a.k]=AUDIO()+'/audio?k='+encodeURIComponent(a.k)+'&v='+a.v)}).catch(()=>{})}
+
+/* ---------- Événements ---------- */
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;au();const a=b.dataset.a,v=b.dataset.v;
+ if(a=='play'){const l=LV[+v];if(l&&(l.custom?CUST.length:+v<=SV.cur))newGame(+v)}else if(a=='home')home();else if(a=='tables')tables();else if(a=='tbv'){TB.v=+v;tables()}else if(a=='tbt'){TB.t=+v;tables()}
+ else if(a=='levels')levels();else if(a=='set')settings('home');else if(a=='say')say(b.dataset.t)
+ else if(a=='pickp'){if(G&&!G.ans)answer(+v)}else if(a=='next')next();else if(a=='re'){if(G&&G.it)say(G.it.f)}else if(a=='rec'){if(G&&G.it)toggleRec(G.it.f)}
+ else if(a=='pause'){if(G){G.paused=1;settings('pause')}}else if(a=='resume'){if(!G)return home();G.paused=0;G.ans?next():question()}
+ else if(a=='rate'){SV.rate=+v;save();say('يَكْتُبُ');settings(b.dataset.b)}else if(a=='chr'){SV.chr=+v;save();settings(b.dataset.b)}else if(a=='mv'){SV.mv=+v;save();settings(b.dataset.b)}else if(a=='eng'){SV.eng=v;save();say('كَتَبَ');settings(b.dataset.b)}
+ else if(a=='verbs')verbsScreen();else if(a=='vow'){VW=v;document.querySelectorAll('#vw button').forEach(x=>x.classList.toggle('on',x.dataset.v==v))}else if(a=='vprev')vprev();else if(a=='vadd')vadd();else if(a=='vdel')vdel(+v)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.ans&&!G.paused)G.paused=1;else if(!document.hidden&&G&&G.paused&&!$('.top button[data-a=resume]'))G.paused=0});
+document.addEventListener('keydown',e=>{if(!G||!G.opts)return;if(/^[1-4]$/.test(e.key)&&!G.ans&&G.opts[+e.key-1])answer(+e.key-1);else if((e.key=='Enter'||e.key==' ')&&G.ans&&$('.nx')){e.preventDefault();next()}});
+if(!CFG)(SV.cv||[]).forEach(x=>CUST.push(mkVerb(x.r,x.vw,x.fr,1)));
+if(CFG){LV[8].t=CFG.teacher?'Verbes de la classe':'Verbes du professeur';loadServer()}
+home();
+
+</script></body></html>

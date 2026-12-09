@@ -1,165 +1,28 @@
 {% extends "base.html" %}
+{% block head %}<style>
+.hero{display:flex;gap:22px;align-items:center;background:linear-gradient(135deg,#0c3b3a,#0f6b57);color:#fff;border-radius:26px;padding:26px;margin-bottom:20px;flex-wrap:wrap}
+.hero h1{color:#fff;margin:0}.hero p{margin:4px 0 0;color:#d4efe6}.ring{width:120px;height:120px;flex:none;position:relative}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--sun)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:20px}
+.tile{border-radius:22px;padding:20px;color:#fff;text-decoration:none;display:block}.tile h2{color:#fff;margin:0 0 4px}.tile p{margin:0 0 12px;opacity:.92}
+.tile.a{background:#0f6b57}.tile.b{background:#2f7de1}.tile.c{background:#7a4fd6}.tile.d{background:#e08a00}
+.tbar{height:12px;background:#ffffff40;border-radius:9px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--sun);border-radius:9px}
+.tile .go{display:inline-block;margin-top:12px;background:#fff;color:#1d2a3a;border-radius:12px;padding:8px 14px;font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.step{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px;background:#fff}.step:hover{border-color:var(--green)}
+.step .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e8edf2;font-weight:900;margin-bottom:6px}
+.step.doing{border-color:var(--sun);background:#fff9e6}.step.doing .n{background:var(--sun)}.step.done{border-color:#7fd1a8;background:#eefaf3}.step.done .n{background:#16a05d;color:#fff}
+.step b{display:block;font-size:17px}.step small{font-weight:700}
+details.lesson{padding:0}details.lesson summary{cursor:pointer;padding:18px 22px;font-size:20px;font-weight:900;list-style:none}details.lesson summary::before{content:"▶ ";color:var(--green)}details.lesson[open] summary::before{content:"▼ "}
+details.lesson>*:not(summary){margin-left:22px;margin-right:22px}details.lesson>div.grid{margin-bottom:22px}
+</style>{% endblock %}
 {% block content %}
-<div class="top">
-  <div>
-    <h1>Bonjour {{ user.display_name }} !</h1>
-    <p class="muted">Avance à ton rythme dans les leçons de Qaïda Nourania.</p>
-  </div>
-  <span class="pill">Classe unique · Espace élève</span>
+{% set ns=namespace(done=0) %}{% for title,items in lessons %}{% if summary.get(loop.index0,{}).get('successes',0)>=items|length %}{% set ns.done=ns.done+1 %}{% endif %}{% endfor %}
+{% set qp=(ns.done*100/(lessons|length))|round|int %}{% set mp=(mad_done*100/mad_total)|round|int %}{% set tp=((qp+mp)/2)|round|int %}
+<section class="hero"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff30" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#ffc233" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ (314*tp/100)|round(1) }} 314"/></svg><b>{{ tp }}%</b></div>
+<div><h1>Salam {{ user.display_name }} !</h1><p>{% if tp==0 %}Ton aventure commence ici. Choisis le Coran ou un cours d’arabe et lance-toi !{% elif tp<50 %}Bien joué, continue : chaque réussite te fait avancer.{% else %}Tu es bien avancé(e). Encore un effort !{% endif %}</p></div></section>
+<div class="tiles">
+<a class="tile b" href="{{ url_for('coran') }}"><h2>🌙 Coran</h2><p>{{ quran_learned.values()|sum }} verset(s) validé(s)</p><div class="tbar"><i style="width:{{ [quran_learned.values()|sum,100]|min }}%"></i></div><span class="go">Ouvrir le Coran</span></a>
+<a class="tile d" href="{{ url_for('arabe') }}"><h2>🔤 Cours d’arabe</h2><p>Lire et écrire, Al Madaniyya, grammaire et conjugaison</p><div class="tbar"><i style="width:{{ tp }}%"></i></div><span class="go">Commencer un cours</span></a>
 </div>
-
-<section class="card">
-  <h2>Mon parcours</h2>
-  <div class="grid">
-    {% for title,items in lessons %}
-      {% set s=summary.get(loop.index0,{}) %}
-      <div class="metric">
-        <b>{{ loop.index }}. {{ title }}</b>
-        <span>{{ s.get('successes',0) }} réussite(s) · {{ s.get('attempts',0) }} essai(s)</span>
-        <p><a href="#lesson{{ loop.index0 }}">Accéder aux exercices</a></p>
-      </div>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="card">
-  <h2>Coran — Apprentissage</h2>
-  <p class="muted">Apprends les sourates du Coran verset par verset, avec la récitation de Mahmoud Khalil Al-Hosari.</p>
-  <p><b>{{ quran_learned.values()|sum }}</b> verset(s) validé(s) au total · <a class="btn light" href="{{ url_for('coran') }}">Ouvrir le Coran</a></p>
-</section>
-
-{% for title,items in lessons %}
-{% set lesson_i = loop.index0 %}
-<section class="card" id="lesson{{ lesson_i }}">
-  <h2>{{ loop.index }}. {{ title }}</h2>
-  <p class="muted">Écoute le modèle, puis recopie exactement le mot arabe avec ses signes vocaliques.</p>
-  <div class="grid">
-  {% for word in items %}
-    <article class="exercise metric" data-lesson="{{ lesson_i }}" data-exercise="{{ loop.index0 }}" data-word="{{ word }}">
-      <div class="ar target-word">{{ word }}</div>
-      <button class="btn light audio-button" type="button">🔊 Écouter</button>
-      <label>Écris le mot en arabe</label>
-      <input class="answer" type="text" lang="ar" dir="rtl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse en arabe">
-      <div class="keyboard" aria-label="Clavier arabe">
-        {% for key in ["ا","أ","إ","آ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي","ى","ء","َ","ِ","ُ","ً","ٍ","ٌ","ْ","ّ","ٰ"] %}
-          <button type="button" class="key" data-key="{{ key }}">{{ key }}</button>
-        {% endfor %}
-        <button type="button" class="key wide" data-key="backspace">⌫</button>
-        <button type="button" class="key wide" data-key="space">مسافة</button>
-      </div>
-      <button class="btn check-button" type="button">Vérifier</button>
-      <p class="feedback" aria-live="polite"></p>
-      <div class="comparison" hidden></div>
-    </article>
-  {% endfor %}
-  </div>
-</section>
-{% endfor %}
-
-<style>
-.exercise{min-width:0}
-.exercise .target-word{font-size:38px;margin:4px 0 12px}
-.exercise .answer{font:30px "Noto Naskh Arabic","Amiri",serif;text-align:right;direction:rtl;margin:8px 0;border:2px solid #cfd6df}
-.keyboard{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 13px}
-.key{min-width:35px;padding:7px 9px;border:1px solid #cfd6df;border-radius:8px;background:#fff;font:22px "Noto Naskh Arabic","Amiri",serif;cursor:pointer}
-.key.wide{font:14px system-ui;min-width:60px}
-.feedback{min-height:24px;font-weight:650}
-.feedback.good{color:#146c43}.feedback.bad{color:#a12b24}
-.comparison{direction:rtl;text-align:right;line-height:2.2;font:26px "Noto Naskh Arabic","Amiri",serif;background:#fff;border-radius:8px;padding:8px;margin-top:8px}
-.comparison .ok{color:#16834a}.comparison .wrong{color:#b42318;background:#fee4e2;border-radius:4px}
-@media(max-width:600px){.key{min-width:32px;padding:6px}.exercise .answer{font-size:26px}}
-</style>
-
-<script>
-const csrfToken = {{ csrf_token|tojson }};
-function speakArabic(text) {
-  if (!("speechSynthesis" in window)) {
-    alert("La lecture audio n'est pas disponible sur ce navigateur.");
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "ar-SA";
-  utterance.rate = 0.68;
-  window.speechSynthesis.speak(utterance);
-}
-function normalizeArabic(value) {
-  return value.normalize("NFC").replace(/\u0640/g, "").trim();
-}
-function insertAtCursor(input, value) {
-  const start = input.selectionStart ?? input.value.length;
-  const end = input.selectionEnd ?? input.value.length;
-  input.value = input.value.slice(0, start) + value + input.value.slice(end);
-  input.focus();
-  const pos = start + value.length;
-  input.setSelectionRange(pos, pos);
-}
-function showComparison(container, expected, actual) {
-  const exp = Array.from(normalizeArabic(expected));
-  const got = Array.from(normalizeArabic(actual));
-  const max = Math.max(exp.length, got.length);
-  let html = "";
-  for (let i = 0; i < max; i++) {
-    const same = exp[i] === got[i];
-    const char = got[i] ?? "◌";
-    html += `<span class="${same ? "ok" : "wrong"}">${escapeHtml(char)}</span>`;
-  }
-  container.innerHTML = html || "—";
-  container.hidden = false;
-}
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-document.querySelectorAll(".exercise").forEach(card => {
-  const input = card.querySelector(".answer");
-  const feedback = card.querySelector(".feedback");
-  const comparison = card.querySelector(".comparison");
-  const expected = card.dataset.word;
-
-  card.querySelector(".audio-button").addEventListener("click", () => speakArabic(expected));
-  card.querySelectorAll(".key").forEach(button => {
-    button.addEventListener("click", () => {
-      const key = button.dataset.key;
-      if (key === "backspace") {
-        const start = input.selectionStart ?? input.value.length;
-        const end = input.selectionEnd ?? input.value.length;
-        if (start === end && start > 0) input.setRangeText("", start - 1, end, "end");
-        else input.setRangeText("", start, end, "end");
-        input.focus();
-      } else if (key === "space") {
-        insertAtCursor(input, " ");
-      } else {
-        insertAtCursor(input, key);
-      }
-    });
-  });
-
-  card.querySelector(".check-button").addEventListener("click", async () => {
-    const actual = normalizeArabic(input.value);
-    const target = normalizeArabic(expected);
-    const success = actual === target;
-    feedback.textContent = success
-      ? "Bravo ! La réponse est correcte."
-      : "Ce n'est pas encore exact. Vérifie les lettres et les signes vocaliques.";
-    feedback.className = "feedback " + (success ? "good" : "bad");
-    showComparison(comparison, target, actual);
-
-    try {
-      const response = await fetch("{{ url_for('save_progress') }}", {
-        method: "POST",
-        headers: {"Content-Type": "application/json", "X-CSRF-Token": csrfToken},
-        body: JSON.stringify({
-          lesson_index: Number(card.dataset.lesson),
-          exercise_index: Number(card.dataset.exercise),
-          success: success
-        })
-      });
-      if (!response.ok) throw new Error("save failed");
-      feedback.textContent += " Progression enregistrée.";
-    } catch (error) {
-      feedback.textContent += " Attention : la sauvegarde a échoué. Réessaie lorsque la connexion fonctionne.";
-    }
-  });
-});
-</script>
 {% endblock %}

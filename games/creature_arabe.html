@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>La créature des lettres</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--ink:#eaf2ff;--mut:#9fb0cf;--gold:#ffd166;--ok:#4ade80;--ko:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 40%,#16254a 0%,#0a1226 70%,#060b18 100%);color:var(--ink);font:600 16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl}
+.hud{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
+.pill{background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:6px 14px;backdrop-filter:blur(6px);white-space:nowrap}
+.pill b{color:var(--gold)}
+.ib{pointer-events:auto;width:46px;height:40px;border:1px solid #ffffff33;background:#ffffff1c;color:#fff;border-radius:14px;font-size:20px;cursor:pointer;padding:0}
+.ib.on{background:var(--gold);color:#241a00}
+.slots{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 52px);left:0;right:0;text-align:center;font-size:clamp(40px,12vw,64px);line-height:1.5;pointer-events:none;display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
+.slots span{min-width:.7em;border-bottom:3px dashed #ffffff44;padding:0 4px}
+.slots span.f{color:var(--ok);border-color:transparent}
+.slots span.won{border:0;min-width:0;padding:0 12px;max-width:96vw;font-weight:700;font-size:1.15em;color:#4ade80;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#4ade80,#ffd166 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px #4ade8099);animation:won .5s ease-out}
+@keyframes won{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.slots span.n{border-color:var(--gold)}
+.slots span.g{color:#ffffff40}
+.msg{position:fixed;left:0;right:0;top:46%;text-align:center;font-size:34px;font-weight:800;color:var(--ok);pointer-events:none;opacity:0;transition:opacity .25s}
+.msg.show{opacity:1}.msg.bad{color:var(--ko)}.msg.small{font-size:15px;top:34%;padding:0 24px;text-shadow:0 2px 8px #000}
+#hearts{color:#ff6b6b;letter-spacing:2px}
+.hint{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--mut);font-size:13px;pointer-events:none}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;background:#060b18e6;backdrop-filter:blur(4px);text-align:center;padding:20px;overflow:auto}
+.overlay[hidden]{display:none}
+.box{max-width:440px;width:100%}
+h1{font-size:clamp(28px,7vw,38px);margin:0 0 8px}
+p{color:var(--mut);margin:0 0 14px}
+.big{font-size:44px;color:var(--gold);margin:4px 0 10px}
+button.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 24px;background:linear-gradient(135deg,#4ade80,#22d3ee);color:#05202a;cursor:pointer;box-shadow:0 6px 24px #22d3ee44;margin:4px}
+button.btn.sec{background:#ffffff1c;color:#fff;box-shadow:none;border:1px solid #ffffff33}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+label.opt{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0;color:var(--mut);font-weight:600}
+textarea{width:100%;min-height:210px;border-radius:14px;border:2px solid #ffffff33;background:#0e1730;color:#fff;padding:12px;font-size:30px;line-height:1.7;resize:vertical;-webkit-user-select:text;user-select:text}
+textarea:focus{outline:none;border-color:var(--gold)}
+.keys{display:flex;direction:rtl;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.keys button{width:46px;height:46px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:28px;cursor:pointer;padding:0}
+.cnt{font-size:14px;color:var(--mut);margin:6px 0 10px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Zone de jeu"></canvas>
+<div class="hud"><div class="pill" id="hearts" aria-label="Vies"></div><div class="pill">Mots <b id="score">0</b> / <b id="total">0</b></div>
+  <div style="display:flex;gap:6px"><button class="ib" id="say" aria-label="Réécouter le mot">🔊</button><button class="ib" id="hintb" aria-label="Indice">💡</button></div></div>
+<div class="slots ar" id="slots" aria-live="polite"></div>
+<div class="msg" id="msg"></div>
+<div class="hint">Guide la créature avec ton doigt ou la souris · écoute le mot, puis mange les lettres dans l’ordre (de droite à gauche)</div>
+
+<div class="overlay" id="start"><div class="box">
+  <h1>🦎 La créature des lettres</h1>
+  <p>Écoute le mot, puis attrape les lettres dans le bon ordre pour l’écrire. Attention aux lettres piégées : une mauvaise lettre coûte une vie !</p>
+  <div class="cnt" id="cnt"></div>
+  <button class="btn" id="play">Jouer</button><button class="btn sec" id="edit">✏️ Mes mots</button>
+  <label class="opt"><input type="checkbox" id="vow"> Avec les voyelles (Fatha, Kasra, Damma…)</label>
+</div></div>
+
+<div class="overlay" id="editor" hidden><div class="box">
+  <h2 style="margin:0 0 6px">Mes mots</h2>
+  <p>Un mot par ligne. Tu peux écrire les voyelles pour t’entraîner dessus.</p>
+  <textarea id="ta" class="ar" dir="rtl" lang="ar" placeholder="كِتَابٌ&#10;قَلَمٌ&#10;مَدْرَسَةٌ" aria-label="Liste de mots"></textarea>
+  <div class="keys" id="keys" aria-label="Voyelles"></div>
+  <div class="cnt" id="ecnt"></div>
+  <button class="btn" id="save">Enregistrer</button><button class="btn sec" id="demo">Mots d’exemple</button><button class="btn sec" id="cancel">Annuler</button>
+</div></div>
+
+<div class="overlay" id="over" hidden><div class="box">
+  <h1 id="otitle">Terminé</h1><div class="big" id="final"></div><p id="omsg"></p>
+  <button class="btn" id="again">Rejouer</button><button class="btn sec" id="edit2">✏️ Mes mots</button>
+</div></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id), cv = $('c'), ctx = cv.getContext('2d');
+let W, H, dpr, S = 1;
+function resize() {
+  dpr = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  S = Math.max(0.6, Math.min(1.25, Math.min(W, H) / 650));
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- données ---------- */
+const DEF = ["كَتَبَ", "قَلَمٌ", "بَيْتٌ", "شَمْسٌ", "قَمَرٌ", "نُورٌ"];
+const ALPHA = [..."ابتثجحخدذرزسشصضطظعغفقكلمنهوي"];
+const VOW = ["َ", "ِ", "ُ"], TAN = ["ً", "ٍ", "ٌ"];
+const MARK = /[ً-ٰٟۖ-ۭ]/, LETTER = /[؀-ؿف-يٮ-ۓݐ-ݿ]/;
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v } catch (e) { return d } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
+let words = load('cr-words', DEF), opts = load('cr-opts', { vow: true });
+const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a };
+const vx = (a, l) => Math.cos(a) * l, vy = (a, l) => Math.sin(a) * l;
+
+function clusters(s, keep) {
+  const o = [];
+  for (const ch of s.normalize('NFC')) {
+    if (MARK.test(ch)) { if (keep && o.length) o[o.length - 1] += ch }
+    else if (LETTER.test(ch)) o.push(ch);
+  }
+  return o;
+}
+const cleanList = t => t.split(/\r?\n/).map(x => x.trim()).filter(x => clusters(x, false).length >= 1);
+
+/* ---------- son ---------- */
+let voice = null, warned = false;
+function speak(t) {
+  if (!('speechSynthesis' in window)) { flash('Le son n’est pas disponible ici.', true); return }
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; u.rate = .65;
+  voice = voice || speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith('ar'));
+  if (voice) u.voice = voice; else if (!warned) { warned = true; flash('Pas de voix arabe sur cet appareil : utilise 💡 pour voir le mot.', true, 3500) }
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+let mt; function flash(t, bad, ms) { const m = $('msg'); m.textContent = t; m.className = 'msg show' + (bad ? ' bad' : '') + (t.length > 20 ? ' small' : ''); clearTimeout(mt); mt = setTimeout(() => m.className = 'msg', ms || 1100) }
+
+/* ---------- état du jeu ---------- */
+let grace = 0, segs, legs, bubbles, parts, queue, wi, cl, done, lives, score, state = 'ready', boost = false, time = 0, hint = false, lock = false;
+let target = { x: innerWidth / 2, y: innerHeight / 2 };
+const MAXSEG = 30;
+const profile = t => 3 + 16 * Math.pow(1 - t, 0.8) * Math.min(1, 0.6 + t * 5);
+
+function initCreature() {
+  const n = 12, sp = 15 * S; segs = [];
+  for (let i = 0; i < n; i++) segs.push({ x: W / 2 - i * sp, y: H * .62, a: 0 });
+  legs = [{ frac: .2, side: 1, group: 0 }, { frac: .2, side: -1, group: 1 }, { frac: .55, side: 1, group: 1 }, { frac: .55, side: -1, group: 0 }]
+    .map(l => ({ ...l, foot: null, stepping: false, t: 0, from: null, to: null }));
+  parts = []; target = { x: W / 2 + 120, y: H * .62 };
+}
+
+/* ---------- lettres à attraper ---------- */
+function variants(c) {
+  const out = [], m = [...c].slice(1).join(''), b = c[0];
+  const swap = (set) => { const i = [...c].findIndex(ch => set.includes(ch)); if (i < 0) return false; set.filter(x => x !== [...c][i]).forEach(x => { const a = [...c]; a[i] = x; out.push(a.join('')) }); return true };
+  if (!swap(VOW) && !swap(TAN)) VOW.forEach(v => { if (!c.includes(v)) out.push(b + m + v) });
+  return shuf(out);
+}
+function makeLetters() {
+  const need = cl[done], set = new Set([need]), list = [need];
+  const add = c => { if (c && !set.has(c) && list.length < 6) { set.add(c); list.push(c) } };
+  if (opts.vow) variants(need).slice(0, 2).forEach(add);
+  shuf(cl.slice(done + 1)).forEach(c => { if (list.length < 4) add(c) });
+  const rv = () => opts.vow ? VOW[Math.random() * 3 | 0] : '';
+  let g = 0; while (list.length < 6 && g++ < 60) add(ALPHA[Math.random() * ALPHA.length | 0] + rv());
+  return list;
+}
+function place(list) {
+  const R = 36 * S, out = [], top = 150 * S + 40;
+  list.forEach((t, i) => {
+    let x, y, k = 0;
+    do { x = R + 10 + Math.random() * (W - 2 * R - 20); y = top + Math.random() * (H - top - R - 30); k++ }
+    while (k < 40 && (Math.hypot(x - segs[0].x, y - segs[0].y) < 130 * S || out.some(o => Math.hypot(o.x - x, o.y - y) < R * 2.3)));
+    out.push({ t, x, y, r: R, ph: Math.random() * 6, hue: (i * 57 + Math.random() * 30) % 360, born: time });
+  });
+  return out;
+}
+function spawn() { bubbles = place(shuf(makeLetters())) }
+
+function renderSlots() {
+  $('slots').innerHTML = cl.map((c, i) => i < done ? `<span class="f">${c}</span>` : `<span class="${i === done ? 'n' : ''}${hint ? ' g' : ''}">${hint ? c : '&nbsp;'}</span>`).join('');
+  $('hearts').textContent = '❤'.repeat(lives) + '♡'.repeat(Math.max(0, 5 - lives));
+  $('score').textContent = score; $('total').textContent = queue.length;
+}
+function burst(x, y, hue, n = 16) {
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 1 + Math.random() * 3.5; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue }) }
+}
+
+/* ---------- déroulement ---------- */
+function nextWord() {
+  if (wi >= queue.length) return finish(true);
+  cl = clusters(queue[wi], opts.vow); done = 0; lock = false; renderSlots(); spawn();
+  setTimeout(() => { if (state === 'play') speak(queue[wi]) }, 350);
+}
+function startGame() {
+  words = cleanList(words.join('\n'));
+  if (!words.length) { openEditor('Ajoute au moins un mot pour jouer.'); return }
+  queue = shuf(words); wi = 0; score = 0; lives = 5; grace = 0; hint = false; $('hintb').classList.remove('on');
+  initCreature(); state = 'play'; ['start', 'over', 'editor'].forEach(id => $(id).hidden = true);
+  nextWord();
+}
+function finish(win) {
+  state = 'over'; boost = false;
+  $('otitle').textContent = win ? 'Bravo, liste terminée !' : 'Perdu !';
+  $('final').textContent = `${score} / ${queue.length}`;
+  $('omsg').textContent = win ? 'Tu as écrit tous les mots de ta liste.' : 'Écoute bien le mot et regarde bien les voyelles.';
+  $('over').hidden = false; $('again').focus();
+}
+function wordDone() {
+  lock = true; score++; if (segs.length < MAXSEG) { const l = segs[segs.length - 1]; segs.push({ x: l.x, y: l.y, a: l.a }) }
+  renderSlots();
+  const w = opts.vow ? queue[wi] : cl.join(''), s = document.createElement('span');
+  s.className = 'won'; s.textContent = w; if (w.length > 10) s.style.fontSize = '.8em';
+  $('slots').replaceChildren(s);               /* le mot trouvé, lettres attachées */
+  flash('Bravo !', false, 2300); speak(queue[wi]); bubbles = []; wi++;
+  setTimeout(() => { if (state === 'play') nextWord() }, 3000);
+}
+function eat(b) {
+  if (b.t === cl[done]) {
+    burst(b.x, b.y, b.hue); done++; renderSlots();
+    if (done >= cl.length) wordDone(); else spawn();
+  } else {
+    burst(b.x, b.y, 0, 12); lives--; grace = 1; renderSlots(); flash('✗ Pas cette lettre', true, 700);
+    bubbles = bubbles.filter(x => x !== b); if (lives <= 0) { state = 'over'; setTimeout(() => finish(false), 700); return }
+    const have = new Set(bubbles.map(x => x.t)); have.add(cl[done]);
+    const extra = [...makeLetters(), ...ALPHA].find(c => !have.has(c) && c !== b.t);
+    if (extra) bubbles.push(...place([extra]));
+  }
+}
+
+/* ---------- mise à jour ---------- */
+function update(dt) {
+  const k = dt * 60; time += dt;
+  const sp = 15 * S, head = segs[0];
+  const dx = target.x - head.x, dy = target.y - head.y, dist = Math.hypot(dx, dy);
+  if (dist > 6) head.a += clamp(wrap(Math.atan2(dy, dx) - head.a), -0.09 * k, 0.09 * k);
+  const speed = Math.min(4.2 * S, dist * 0.1) * (boost ? 1.8 : 1);
+  head.x = clamp(head.x + vx(head.a, speed * k), 10, W - 10); head.y = clamp(head.y + vy(head.a, speed * k), 10, H - 10);
+  for (let i = 1; i < segs.length; i++) {
+    const p = segs[i - 1], q = segs[i], a = Math.atan2(q.y - p.y, q.x - p.x);
+    q.x = p.x + Math.cos(a) * sp; q.y = p.y + Math.sin(a) * sp; q.a = Math.atan2(p.y - q.y, p.x - q.x);
+  }
+  const restD = 50 * S, stepD = 58 * S, maxD = 90 * S;
+  for (const L of legs) {
+    L.idx = Math.round(L.frac * (segs.length - 1));
+    const hip = segs[L.idx], fa = hip.a;
+    const rx = hip.x + vx(fa + L.side * 1.15, restD), ry = hip.y + vy(fa + L.side * 1.15, restD);
+    if (!L.foot) L.foot = { x: rx, y: ry };
+    if (L.stepping) {
+      L.t += dt / 0.16; const t = Math.min(1, L.t), e = t * t * (3 - 2 * t);
+      L.foot.x = L.from.x + (L.to.x - L.from.x) * e; L.foot.y = L.from.y + (L.to.y - L.from.y) * e;
+      if (t >= 1) L.stepping = false;
+    } else {
+      const d = Math.hypot(L.foot.x - rx, L.foot.y - ry), other = legs.some(o => o.stepping && o.group !== L.group);
+      if (d > maxD || (d > stepD && !other)) {
+        L.stepping = true; L.t = 0; L.from = { x: L.foot.x, y: L.foot.y };
+        const lead = (boost ? 34 : 20) * S; L.to = { x: rx + vx(fa, lead), y: ry + vy(fa, lead) };
+      }
+    }
+  }
+  grace = Math.max(0, grace - dt);
+  if (!lock) for (const b of bubbles) if (Math.hypot(b.x - head.x, b.y - head.y) < b.r * .8 + 12 * S) { if (b.t === cl[done] || grace <= 0) { eat(b); break } }
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx * k; p.y += p.vy * k; p.vx *= 0.96; p.vy *= 0.96; p.life -= dt * 1.6; if (p.life <= 0) parts.splice(i, 1) }
+}
+
+/* ---------- dessin ---------- */
+function drawLeg(L) {
+  const hip = segs[L.idx], f = L.foot, a = 32 * S, b = 36 * S;
+  const d = clamp(Math.hypot(f.x - hip.x, f.y - hip.y), 8, a + b - 1), base = Math.atan2(f.y - hip.y, f.x - hip.x);
+  const A = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1)), ka = base + L.side * A;
+  const kx = hip.x + vx(ka, a), ky = hip.y + vy(ka, a), hue = (L.idx * 7 + time * 90) % 360;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = `hsl(${hue},80%,30%)`; ctx.lineWidth = 9 * S; ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(kx, ky); ctx.lineTo(f.x, f.y); ctx.stroke();
+  ctx.strokeStyle = `hsl(${hue},100%,58%)`; ctx.lineWidth = 5.5 * S; ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(kx, ky); ctx.lineTo(f.x, f.y); ctx.stroke();
+  ctx.fillStyle = `hsl(${hue},100%,70%)`; ctx.beginPath(); ctx.arc(f.x, f.y, (L.stepping ? 6.5 : 5) * S, 0, 6.283); ctx.fill();
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const b of (bubbles || [])) {
+    const pu = 1 + Math.sin(time * 3 + b.ph) * 0.06, r = b.r * pu * Math.min(1, (time - b.born) * 5 + .2);
+    const g = ctx.createRadialGradient(b.x, b.y, r * .3, b.x, b.y, r * 1.7);
+    g.addColorStop(0, `hsla(${b.hue},100%,70%,.5)`); g.addColorStop(1, `hsla(${b.hue},100%,60%,0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, r * 1.7, 0, 6.283); ctx.fill();
+    ctx.fillStyle = `hsl(${b.hue},70%,22%)`; ctx.strokeStyle = `hsl(${b.hue},100%,72%)`; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, 6.283); ctx.fill(); ctx.stroke();
+    if (hint && b.t === cl[done]) { ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(b.x, b.y, r + 6 + Math.sin(time * 8) * 3, 0, 6.283); ctx.stroke() }
+    ctx.fillStyle = '#fff'; ctx.font = `${Math.round(40 * S)}px Amiri,"Noto Naskh Arabic",serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl'; ctx.fillText(b.t, b.x, b.y + 6 * S);
+  }
+  if (segs) {
+    for (const L of legs) if (L.foot) drawLeg(L);
+    const n = segs.length;
+    for (let i = n - 1; i >= 0; i--) {
+      const s = segs[i], r = profile(i / (n - 1)) * S, hue = (i * 7 + time * 90) % 360;
+      ctx.fillStyle = `hsl(${hue},100%,62%)`; ctx.strokeStyle = `hsl(${hue},90%,30%)`; ctx.lineWidth = 2.5 * S;
+      ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 6.283); ctx.fill(); ctx.stroke();
+    }
+    const h = segs[0], ea = h.a, er = 3.6 * S;
+    for (const side of [-1, 1]) {
+      const ex = h.x + vx(ea, 6 * S) + vx(ea + side * 1.5708, 7.5 * S), ey = h.y + vy(ea, 6 * S) + vy(ea + side * 1.5708, 7.5 * S);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, er, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#10182f'; ctx.beginPath(); ctx.arc(ex + vx(ea, 1.4 * S), ey + vy(ea, 1.4 * S), er * 0.55, 0, 6.283); ctx.fill();
+    }
+  }
+  for (const p of parts) { ctx.fillStyle = `hsla(${p.hue},100%,70%,${Math.max(0, p.life)})`; ctx.beginPath(); ctx.arc(p.x, p.y, 3.2 * S * p.life + 0.5, 0, 6.283); ctx.fill() }
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (state === 'play') update(dt); else time += dt;
+  draw(); requestAnimationFrame(loop);
+}
+
+/* ---------- éditeur de mots ---------- */
+function openEditor(msg) {
+  $('ta').value = words.join('\n'); $('editor').hidden = false; $('start').hidden = true; $('over').hidden = true; updEcnt(msg);
+}
+function updEcnt(msg) { const n = cleanList($('ta').value).length; $('ecnt').textContent = msg || (n + ' mot' + (n > 1 ? 's' : '') + ' dans la liste') }
+['َ', 'ِ', 'ُ', 'ً', 'ٍ', 'ٌ', 'ْ', 'ّ'].forEach(m => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ar'; b.textContent = 'ـ' + m; b.setAttribute('aria-label', 'Insérer ' + m);
+  b.onclick = () => { const t = $('ta'), s = t.selectionStart, e = t.selectionEnd; t.value = t.value.slice(0, s) + m + t.value.slice(e); t.focus(); t.setSelectionRange(s + 1, s + 1); updEcnt() };
+  $('keys').append(b);
+});
+$('ta').addEventListener('input', () => updEcnt());
+$('save').onclick = () => { const l = cleanList($('ta').value); if (!l.length) { updEcnt('Écris au moins un mot en arabe.'); return } words = l; store('cr-words', words); $('editor').hidden = true; showStart() };
+$('demo').onclick = () => { $('ta').value = DEF.join('\n'); updEcnt() };
+$('cancel').onclick = () => { $('editor').hidden = true; showStart() };
+function showStart() { $('cnt').textContent = words.length + ' mot' + (words.length > 1 ? 's' : '') + ' dans ta liste'; $('vow').checked = !!opts.vow; $('start').hidden = false }
+
+/* ---------- commandes ---------- */
+const setT = e => { target.x = e.clientX; target.y = e.clientY };
+addEventListener('pointermove', setT);
+cv.addEventListener('pointerdown', e => { setT(e); boost = true });
+addEventListener('pointerup', () => boost = false); addEventListener('pointercancel', () => boost = false);
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'TEXTAREA') boost = true });
+addEventListener('keyup', e => { if (e.code === 'Space') boost = false });
+$('play').onclick = startGame; $('again').onclick = startGame;
+$('edit').onclick = () => openEditor(); $('edit2').onclick = () => openEditor();
+$('vow').onchange = e => { opts.vow = e.target.checked; store('cr-opts', opts) };
+$('say').onclick = () => { if (state === 'play') speak(queue[wi]) };
+$('hintb').onclick = () => { if (state !== 'play') return; hint = !hint; $('hintb').classList.toggle('on', hint); renderSlots() };
+document.addEventListener('contextmenu', e => { if (e.target === cv) e.preventDefault() });
+
+window.__g = { get cl() { return cl }, get done() { return done }, get bubbles() { return bubbles }, get lives() { return lives }, get score() { return score }, get state() { return state }, get head() { return segs && segs[0] }, setTarget(x, y) { target.x = x; target.y = y }, get queue() { return queue } };
+initCreature(); showStart(); $('hearts').textContent = ''; requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

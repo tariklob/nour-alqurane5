@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1446">
+<title>حروف الجر · Les prépositions arabes</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1446;--pan:#2b2070;--ink:#fff;--mut:#b9b2e6;--gold:#ffc53d;--teal:#2dd4bf;--pink:#ff5d8f;--ok:#22c55e;--ko:#ef4444;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:600 16px/1.35 "Baloo 2",system-ui,sans-serif}
+body{background:radial-gradient(circle at 50% 0,#4a2ca8 0,#1b1446 55%) fixed;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;unicode-bidi:isolate}
+#app{max-width:600px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));min-height:100vh;display:flex;flex-direction:column}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.logo{font:700 64px/1.2 Amiri,serif;color:var(--gold);text-shadow:0 0 28px #ffc53d88;direction:rtl}
+.brand{font:800 26px "Baloo 2";margin-top:-6px}.tag{color:var(--mut);margin:0}
+h2{margin:0;font:800 26px "Baloo 2"}
+.b{border:0;border-radius:18px;padding:12px 22px;min-width:230px;font:800 19px "Baloo 2";color:#1b1446;background:var(--gold);box-shadow:0 5px 0 #b8860b}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 #b8860b}
+.b.s{background:#ffffff26;color:var(--ink);box-shadow:0 5px 0 #0004}.b.big{font-size:24px;padding:15px 30px}
+.top{display:flex;align-items:center;gap:8px;font-size:20px}
+.top .sp{flex:1}.top button{border:0;border-radius:12px;background:#ffffff26;padding:4px 11px;font-size:17px}
+#sc{font:800 26px "Baloo 2";color:var(--gold)}
+.bar{height:8px;background:#ffffff24;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+.tbar i{background:var(--pink);transition:none}
+.lvt{text-align:center;color:var(--mut);font-size:14px}
+.card{background:#ffffff1a;border:2px solid #ffffff2e;border-radius:22px;padding:16px 14px;text-align:center;margin:8px 0}
+.fr{font:700 19px/1.3 "Baloo 2";color:#fff}
+.sent{font-size:38px;line-height:1.9;margin:4px 0}
+.blank{display:inline-block;min-width:78px;border-bottom:4px dashed var(--gold);color:var(--gold);margin:0 4px;line-height:1.2;vertical-align:baseline;text-align:center}
+.hl{color:var(--gold);text-shadow:0 0 14px #ffc53d88}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+.opts button{border:0;border-radius:18px;background:var(--pan);padding:8px 6px 6px;box-shadow:0 5px 0 #0005;min-height:74px;transition:transform .1s}
+.opts button:active{transform:translateY(3px)}
+.opts .a{display:block;font:700 36px/1.4 Amiri,serif;direction:rtl}.opts small{display:block;font:600 13px "Baloo 2";color:var(--gold)}
+.opts button.ok{background:var(--ok)!important;animation:pop .4s}.opts button.ko{background:var(--ko)!important;animation:shk .4s}.opts button:disabled{opacity:.55}.opts button.ok:disabled{opacity:1}
+@keyframes pop{50%{transform:scale(1.07)}}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{border-radius:20px;padding:12px 14px;margin-top:10px;text-align:center;border:2px solid}
+.fb.ok{background:#22c55e26;border-color:var(--ok)}.fb.ko{background:#ef444426;border-color:var(--ko)}
+.fb h3{margin:0 0 4px;font:800 20px "Baloo 2"}.fb .ar{font-size:32px;line-height:1.8}.fb p{margin:4px 0;color:var(--mut)}
+.fb .row{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.fb .row button{border:0;border-radius:14px;padding:9px 18px;font:800 17px "Baloo 2";background:#ffffff2a}.fb .row .nx{background:var(--gold);color:#1b1446}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.g3 button{border:0;border-radius:18px;background:var(--pan);padding:10px 4px;box-shadow:0 5px 0 #0005;font:800 18px "Baloo 2"}
+.g3 button .a{display:block;font:700 34px/1.4 Amiri,serif;direction:rtl}.g3 button small{display:block;font-size:12.5px;color:var(--gold)}
+.g3 button:disabled{opacity:.35}
+.lv{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lv button{border:0;border-radius:16px;background:var(--pan);padding:10px 8px;text-align:left;box-shadow:0 4px 0 #0005}
+.lv button b{display:block;font-size:17px}.lv button small{color:var(--mut);font-size:13px}.lv button:disabled{opacity:.35}
+.st{font-size:46px;letter-spacing:6px}.st i{font-style:normal;display:inline-block;animation:pp .5s both}@keyframes pp{from{transform:scale(0) rotate(-60deg)}60%{transform:scale(1.5)}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.tabs button{border:0;background:#ffffff1c;font:800 15px "Baloo 2";padding:6px 14px;border-radius:99px}.tabs .on{background:var(--gold);color:#1b1446}
+.big-ar{font:700 96px/1.3 Amiri,serif;color:var(--gold);direction:rtl;text-shadow:0 0 26px #ffc53d66}
+.ex{background:#ffffff14;border-radius:16px;padding:8px 12px;margin:8px 0;text-align:center}.ex .ar{font-size:30px;line-height:1.8}.ex p{margin:0;color:var(--mut);font-size:15px}
+.ex button{border:0;background:#ffffff26;border-radius:10px;padding:3px 10px;margin-top:2px}
+.rule{background:#ffc53d22;border:2px solid #ffc53d66;border-radius:16px;padding:10px 12px;font-size:15px;text-align:left;width:100%}
+.tip{background:#2dd4bf22;border-radius:14px;padding:8px 12px;text-align:left;font-size:15px;width:100%}
+#tt{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#000b;border-radius:16px;padding:8px 18px;font:800 22px "Baloo 2";opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;z-index:9}#tt.on{opacity:1}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:8;width:100%;height:100%}
+@media(max-height:700px){.sent{font-size:32px}.opts button{min-height:62px}}
+.h3{margin:10px 0 2px;font:800 18px "Baloo 2";color:var(--gold);align-self:flex-start}.vl{width:100%}.vr{display:flex;gap:6px;align-items:center;background:#ffffff14;border-radius:12px;padding:6px 10px;margin:5px 0}.vr .t{flex:1;font-size:22px;line-height:1.6;text-align:right}.vr .act{display:flex;gap:5px;flex:none}.vr button{border:0;background:#ffffff26;border-radius:10px;padding:5px 9px;font-size:15px}.wf{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center}input{font:700 18px "Baloo 2";text-align:center;border-radius:14px;border:2px solid #ffffff44;background:#ffffff18;color:var(--ink);padding:10px}.wch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}.wch button{border:0;border-radius:12px;background:var(--pan);padding:6px 12px;font-size:26px;box-shadow:0 4px 0 #0005}.wch button:active{background:var(--gold);color:#1b1446}</style></head><body>
+<div id="app"></div><div id="tt"></div><canvas id="cf"></canvas>
+<script>window.JARR_CFG=/*__JARR_CFG__*/null;</script>
+<script>
+const CFG=window.JARR_CFG||null;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pick=a=>a[Math.random()*a.length|0],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Données : les 9 prépositions ---------- */
+const K=['min','ila','an','ala','fi','bi','li','ka','hatta'];
+const P={
+min:{ar:'مِنْ',fr:'de',sub:'de, depuis',tip:'Origine, point de départ : « je viens de… ». Devant ال, on dit مِنَ.'},
+ila:{ar:'إِلَى',fr:'vers',sub:'vers, à',tip:'Direction, but : aller vers, aller à.'},
+an:{ar:'عَنْ',fr:'au sujet de / loin de',sub:'au sujet de, loin de',tip:'« Parler au sujet de » ou « s’éloigner de ». Devant ال, on dit عَنِ.'},
+ala:{ar:'عَلَى',fr:'sur',sub:'sur',tip:'Position dessus : sur. Avec un pronom : عَلَيْهِ (sur lui).'},
+fi:{ar:'فِي',fr:'dans',sub:'dans, à (lieu)',tip:'À l’intérieur : dans, à. Avec un pronom : فِيهِ (dedans).'},
+bi:{ar:'بِ',fr:'avec, par',sub:'avec, par',tip:'Moyen, instrument. Elle se colle au mot : بِالْقَلَمِ (avec le stylo).'},
+li:{ar:'لِ',fr:'pour',sub:'pour, à',tip:'Destinataire, appartenance. Elle se colle au mot ; devant ال : لِلْ (لِلْوَلَدِ).'},
+ka:{ar:'كَ',fr:'comme',sub:'comme',tip:'Comparaison : comme. Elle se colle au mot : كَالْقَمَرِ (comme la lune).'},
+hatta:{ar:'حَتَّى',fr:'jusqu’à',sub:'jusqu’à',tip:'Limite dans le temps ou l’espace : jusqu’à.'}};
+const ATT={bi:1,li:1,ka:1};
+// [clé, début de phrase, mot après la préposition, phrase complète, traduction]
+const IT=[
+['min','خَرَجَ الْوَلَدُ','الْبَيْتِ','خَرَجَ الْوَلَدُ مِنَ الْبَيْتِ','Le garçon est sorti de la maison.'],
+['min','أَنَا','الْمَغْرِبِ','أَنَا مِنَ الْمَغْرِبِ','Je suis du Maroc.'],
+['min','شَرِبْتُ','الْكَأْسِ','شَرِبْتُ مِنَ الْكَأْسِ','J’ai bu dans le verre.'],
+['ila','ذَهَبَ الْوَلَدُ','الْمَدْرَسَةِ','ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ','Le garçon est allé à l’école.'],
+['ila','ذَهَبْتُ','السُّوقِ','ذَهَبْتُ إِلَى السُّوقِ','Je suis allé au marché.'],
+['ila','رَجَعَ الْأَبُ','الْبَيْتِ','رَجَعَ الْأَبُ إِلَى الْبَيْتِ','Le père est rentré à la maison.'],
+['an','تَحَدَّثَ الْمُعَلِّمُ','الصَّلَاةِ','تَحَدَّثَ الْمُعَلِّمُ عَنِ الصَّلَاةِ','Le professeur a parlé de la prière.'],
+['an','سَأَلْتُ','الْوَلَدِ','سَأَلْتُ عَنِ الْوَلَدِ','J’ai demandé des nouvelles du garçon.'],
+['an','ابْتَعَدَ الْوَلَدُ','النَّارِ','ابْتَعَدَ الْوَلَدُ عَنِ النَّارِ','Le garçon s’est éloigné du feu.'],
+['ala','الْكِتَابُ','الطَّاوِلَةِ','الْكِتَابُ عَلَى الطَّاوِلَةِ','Le livre est sur la table.'],
+['ala','جَلَسَ الْقِطُّ','الْكُرْسِيِّ','جَلَسَ الْقِطُّ عَلَى الْكُرْسِيِّ','Le chat s’est assis sur la chaise.'],
+['ala','الْعُصْفُورُ','الشَّجَرَةِ','الْعُصْفُورُ عَلَى الشَّجَرَةِ','L’oiseau est sur l’arbre.'],
+['fi','الْوَلَدُ','الْمَدْرَسَةِ','الْوَلَدُ فِي الْمَدْرَسَةِ','Le garçon est à l’école.'],
+['fi','الْمَاءُ','الْكَأْسِ','الْمَاءُ فِي الْكَأْسِ','L’eau est dans le verre.'],
+['fi','الْأَبُ','الْمَسْجِدِ','الْأَبُ فِي الْمَسْجِدِ','Le père est à la mosquée.'],
+['bi','كَتَبْتُ','الْقَلَمِ','كَتَبْتُ بِالْقَلَمِ','J’ai écrit avec le stylo.'],
+['bi','ذَهَبْتُ','السَّيَّارَةِ','ذَهَبْتُ بِالسَّيَّارَةِ','Je suis allé en voiture.'],
+['bi','أَكَلْتُ','الْمِلْعَقَةِ','أَكَلْتُ بِالْمِلْعَقَةِ','J’ai mangé avec la cuillère.'],
+['li','هَذَا الْكِتَابُ','الْوَلَدِ','هَذَا الْكِتَابُ لِلْوَلَدِ','Ce livre est pour le garçon.'],
+['li','هَذِهِ الْهَدِيَّةُ','الْبِنْتِ','هَذِهِ الْهَدِيَّةُ لِلْبِنْتِ','Ce cadeau est pour la fille.'],
+['li','أَعْطَيْتُ الْكِتَابَ','الْمُعَلِّمِ','أَعْطَيْتُ الْكِتَابَ لِلْمُعَلِّمِ','J’ai donné le livre au professeur.'],
+['ka','وَجْهُهَا','الْقَمَرِ','وَجْهُهَا كَالْقَمَرِ','Son visage est comme la lune.'],
+['ka','الْوَلَدُ قَوِيٌّ','الْأَسَدِ','الْوَلَدُ قَوِيٌّ كَالْأَسَدِ','Le garçon est fort comme le lion.'],
+['ka','الْعِلْمُ','النُّورِ','الْعِلْمُ كَالنُّورِ','Le savoir est comme la lumière.'],
+['hatta','نِمْتُ','الصَّبَاحِ','نِمْتُ حَتَّى الصَّبَاحِ','J’ai dormi jusqu’au matin.'],
+['hatta','دَرَسْتُ','اللَّيْلِ','دَرَسْتُ حَتَّى اللَّيْلِ','J’ai étudié jusqu’à la nuit.'],
+['hatta','انْتَظَرْتُ','الْمَسَاءِ','انْتَظَرْتُ حَتَّى الْمَسَاءِ','J’ai attendu jusqu’au soir.']];
+const BUILTIN=IT.length;
+IT.forEach(x=>{const b=x[1],r=x[2],f=x[3],st=b.length+1;x[5]=[st,ATT[x[0]]?2:f.length-st-r.length-1]});
+const NL=7;
+const LV=[
+{t:'Premiers pas',d:'مِنْ · إِلَى · فِي',p:['min','ila','fi'],n:8,h:1},
+{t:'Position et sujet',d:'+ عَلَى · عَنْ',p:['min','ila','fi','ala','an'],n:8,h:1},
+{t:'Les petites lettres',d:'+ بِ · لِ (collées au mot)',p:['min','ila','fi','ala','an','bi','li'],n:10,h:1},
+{t:'Toutes les prépositions',d:'+ كَ · حَتَّى',p:K,n:10,h:0},
+{t:'Éclair : le sens',d:'Trouve la préposition (chrono)',p:K,n:10,h:0,m:'m',tm:8},
+{t:'Écoute',d:'Écoute la phrase, trouve la préposition',p:K,n:8,h:0,m:'l'},
+{t:'Maître des prépositions',d:'Toutes · chrono',p:K,n:12,h:0,tm:12},
+{t:'Mes phrases',d:'Tes propres phrases',p:K,n:10,h:0,custom:1}];
+
+/* ---------- Sauvegarde ---------- */
+const LSK='jarr-v1'+(CFG?'-u'+CFG.uid:'');
+let SV={cs:[],mv:1,cur:0,st:{},best:0,rate:.85,eng:'auto',chr:1};try{Object.assign(SV,JSON.parse(localStorage.getItem(LSK)||'{}'))}catch(e){}
+if(CFG)SV.cs=[];
+const save=()=>{try{const o=Object.assign({},SV);if(CFG)delete o.cs;localStorage.setItem(LSK,JSON.stringify(o))}catch(e){}};
+let REC={};if(!CFG)try{REC=JSON.parse(localStorage.getItem('jarr-rec')||'{}')}catch(e){}
+const saveRec=()=>{if(CFG)return;try{localStorage.setItem('jarr-rec',JSON.stringify(REC))}catch(e){toast('Mémoire pleine : supprime des enregistrements')}};
+const rebuildIT=()=>{IT.length=BUILTIN;(SV.cs||[]).forEach(x=>IT.push(x))};
+const stars=()=>Object.values(SV.st).reduce((a,b)=>a+(b|0),0);
+
+/* ---------- Voix : voix neuronale du système, sinon voix naturelle en ligne, sinon voix de l'appareil ---------- */
+let AC,mute=false,curA=null,sayId=0;const AUD={};
+rebuildIT();
+const au=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){}};
+const tn=(f,d=.15,ty='sine',v=.15,at=0)=>{if(!AC||mute)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)};
+const SFX={ok:()=>[523,659,784].forEach((f,i)=>tn(f,.16,'triangle',.16,i*.07)),bad:()=>{tn(260,.3,'sawtooth',.12);tn(150,.3,'square',.06,.08)},up:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,.24,'triangle',.18,i*.1))};
+const arV=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){return[]}};
+const rk=v=>(/natural|neural|online/i.test(v.name)?8:0)+(/google/i.test(v.name)?6:0)+(/siri|enhanced|premium|majed|maged|tarik|hamed|zariyah|laila|hoda|naayf|salma|shakir/i.test(v.name)?4:0)+(/compact|espeak/i.test(v.name)?-5:0)+(/ar[-_]SA/i.test(v.lang)?1:0)+(v.localService?0:1);
+const bestV=()=>arV().sort((x,y)=>rk(y)-rk(x))[0];
+const stopSay=()=>{sayId++;try{speechSynthesis.cancel()}catch(e){}if(curA){try{curA.pause()}catch(e){}curA=null}};
+function sysSay(t,id){if(!window.speechSynthesis)return;try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t),v=bestV();u.lang='ar-SA';u.rate=SV.rate;if(v){u.voice=v;u.lang=v.lang}window.__u=u;setTimeout(()=>{if(id!==sayId)return;try{s.resume();s.speak(u)}catch(e){}},70)}catch(e){}}
+function netSay(t,id){let a=AUD[t];if(!a){a=new Audio();a.preload='auto';a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t);AUD[t]=a}
+ let done=0;const fb=()=>{if(done||id!==sayId)return;done=1;delete AUD[t];sysSay(t,id)};a.onerror=fb;a.onended=()=>{done=1};try{a.currentTime=0}catch(e){}
+ a.playbackRate=SV.rate<.7?.82:SV.rate>.95?1.12:1;a.preservesPitch=true;curA=a;const p=a.play();if(p&&p.catch)p.catch(fb);setTimeout(()=>{if(!done&&id===sayId&&a.paused&&a.currentTime===0)fb()},2500)}
+function playRec(t){const a=new Audio(REC[t]);a.playbackRate=SV.rate<.7?.85:SV.rate>.95?1.1:1;a.preservesPitch=true;curA=a;a.onerror=()=>{if(curA===a){const o=REC[t];delete REC[t];say(t);REC[t]=o}};const p=a.play();if(p&&p.catch)p.catch(()=>{})}
+function say(t){if(mute)return;stopSay();if(SV.mv!==0&&REC[t])return playRec(t);const id=sayId,v=bestV(),good=v&&rk(v)>=8;if(SV.eng=='sys'||(SV.eng=='auto'&&good)||navigator.onLine===false)return sysSay(t,id);netSay(t,id)}
+let tto;const toast=m=>{const t=$('#tt');t.textContent=m;t.className='on';clearTimeout(tto);tto=setTimeout(()=>t.className='',1400)};
+
+/* ---------- Confettis ---------- */
+const cf=$('#cf'),cx=cf.getContext('2d');let parts=[],raf=0;
+function confetti(n=70){cf.width=innerWidth;cf.height=innerHeight;for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,h:Math.random()*360,l:1});if(!raf)raf=requestAnimationFrame(cfl)}
+function cfl(){cx.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.l-=.014;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle='hsl('+p.h+' 90% 60%)';cx.fillRect(p.x,p.y,8,8)});parts=parts.filter(p=>p.l>0);raf=parts.length?requestAnimationFrame(cfl):0;if(!raf)cx.clearRect(0,0,cf.width,cf.height)}
+
+/* ---------- Affichage d'une phrase ---------- */
+const hlFull=it=>{const f=it[3],[st,l]=it[5];return esc(f.slice(0,st))+'<span class="hl">'+esc(f.slice(st,st+l))+'</span>'+esc(f.slice(st+l))};
+const blankSent=it=>{const [k,b,r]=it;return (b?esc(b)+' ':'')+'<span class="blank">&nbsp;</span>'+(ATT[k]||!r?'':' ')+esc(r)};
+const app=$('#app');let G=null,TM=0;
+
+/* ---------- Écrans ---------- */
+function home(){clearInterval(TM);G=null;app.innerHTML=`<div class="center"><div class="logo">حُرُوفُ الْجَرّ</div><div class="brand">Les prépositions arabes</div><p class="tag">Apprends 9 prépositions en jouant<br><span class="ar" style="font-size:22px">مِنْ · إِلَى · عَنْ · عَلَى · فِي · بِ · لِ · كَ · حَتَّى</span></p>
+<p class="tag">⭐ ${stars()} · 🏆 ${SV.best}</p>
+<button class="b big" data-a="play" data-v="${Math.min(SV.cur,NL-1)}">▶ Jouer · niveau ${Math.min(SV.cur,NL-1)+1}</button><button class="b s" data-a="course">📖 Cours : les 9 prépositions</button><button class="b s" data-a="levels">🗺 Niveaux</button>${(!CFG||CFG.teacher)?`<button class="b s" data-a="phr">✏️ ${CFG?'Phrases de la classe':'Mes phrases'}</button><button class="b s" data-a="voice">🎤 ${CFG?'Ma voix (pour les élèves)':'Ma voix'}</button>`:(SV.cs.length?'<button class="b s" data-a="play" data-v="7">⭐ Phrases du professeur</button>':'')}<button class="b s" data-a="set">⚙ Voix et réglages</button></div>`}
+function course(){app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>📖 Le cours</h2><div class="rule">✨ <b>Règle d’or :</b> le nom qui suit une préposition se met au <b>génitif</b> (la voyelle finale devient une <b>kasra</b>) : <span class="ar" style="font-size:24px">الْبَيْتُ ← فِي الْبَيْتِ</span></div><p class="tag">Touche une préposition pour la découvrir</p><div class="g3">${K.map(k=>`<button data-a="card" data-v="${k}"><span class="a">${P[k].ar}</span><small>${P[k].fr}</small></button>`).join('')}</div></div>`}
+function card(k){const p=P[k],ex=IT.filter(x=>x[0]==k);app.innerHTML=`<div class="top"><button data-a="course">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><div class="big-ar" data-a="say" data-t="${p.ar}">${p.ar}</div><h2>${p.sub}</h2><div class="tip">💡 ${p.tip}</div>${ex.map((x,i)=>`<div class="ex"><div class="ar">${hlFull(x)}</div><p>${esc(x[4])}</p><button data-a="say" data-t="${esc(x[3])}">🔊 Écouter</button></div>`).join('')}<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${K[K.indexOf(k)-1]?`<button class="b s" style="min-width:0" data-a="card" data-v="${K[K.indexOf(k)-1]}">◀ Précédente</button>`:''}${K[K.indexOf(k)+1]?`<button class="b" style="min-width:0" data-a="card" data-v="${K[K.indexOf(k)+1]}">Suivante ▶</button>`:`<button class="b" style="min-width:0" data-a="play" data-v="0">▶ Jouer</button>`}</div></div>`;say(p.ar)}
+function levels(){app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>🗺 Niveaux</h2><div class="lv">${LV.map((l,i)=>`<button data-a="play" data-v="${i}" ${l.custom?(SV.cs.length?'':'disabled'):(i>SV.cur?'disabled':'')}><b>${l.custom?(SV.cs.length?'✏️':'🔒'):(i>SV.cur?'🔒':i+1+'.')} ${l.t}</b><small>${l.custom&&!SV.cs.length?(CFG&&!CFG.teacher?'Ton professeur n’a pas encore ajouté de phrase':'Ajoute d’abord une phrase'):l.d}</small><br>${'⭐'.repeat(SV.st[i]|0)||(i<=SV.cur?'·':'')}</small></button>`).join('')}</div></div>`}
+function settings(back){const T=(a,l,c)=>`<div class="tabs">${l.map(x=>`<button class="${c==x[0]?'on':''}" data-a="${a}" data-v="${x[0]}" data-b="${back}">${x[1]}</button>`).join('')}</div>`;
+ app.innerHTML=`<div class="top"><button data-a="${back=='pause'?'resume':'home'}">←</button><span class="sp"></span></div><div class="center"><h2>${back=='pause'?'⏸ Pause':'⚙ Réglages'}</h2>
+ <p class="tag">Vitesse de la voix</p>${T('rate',[[.6,'🐢 Lente'],[.85,'Normale'],[1,'🐇 Rapide']],SV.rate)}
+ <p class="tag">Chrono (niveaux chronométrés)</p>${T('chr',[[1,'Avec chrono'],[2,'Chrono long'],[0,'Sans chrono']],SV.chr)}
+ <p class="tag">Utiliser ma voix enregistrée</p>${T('mv',[[1,'Oui'],[0,'Non']],SV.mv===0?0:1)}<p class="tag">Voix arabe (synthèse)</p>${T('eng',[['auto','✨ Auto'],['net','🌐 En ligne'],['sys','📱 Appareil']],SV.eng)}
+ <button class="b s" data-a="say" data-t="مِنْ، إِلَى، عَنْ، عَلَى، فِي">▶ Tester la voix</button>
+ ${back=='pause'?'<button class="b big" data-a="resume">▶ Reprendre</button><button class="b s" data-a="home">🏠 Quitter</button>':''}</div>`}
+
+/* ---------- Jeu ---------- */
+function newGame(n){clearInterval(TM);const L=LV[n],mode=L.m||'s',pool=L.custom?SV.cs.slice():IT.filter(x=>L.p.includes(x[0]));
+ let q=[],bag=shuf(pool);const by={};L.p.forEach(k=>by[k]=shuf(pool.filter(x=>x[0]==k)));
+ if(L.custom)q=bag.slice(0,L.n);else while(q.length<L.n){const k=L.p[q.length%L.p.length];if(by[k].length)q.push(by[k].pop());else if(bag.length)q.push(bag.pop());else break}
+ q=shuf(q);G={n,L,mode,q,i:0,lives:3,score:0,combo:0,errs:0,done:0,paused:0,ans:0};question()}
+const tmax=()=>{const t=G.L.tm;return t&&SV.chr?t*(SV.chr==2?2:1):0};
+function question(){const g=G,L=g.L,it=g.q[g.i];g.it=it;g.ans=0;
+ const pool=L.p.filter(k=>k!=it[0]),opts=shuf([it[0],...shuf(pool).slice(0,3)]);g.opts=opts;
+ let top='';
+ if(g.mode=='m')top=`<div class="fr" style="font-size:15px;color:var(--mut)">Quelle préposition veut dire…</div><div class="fr" style="font-size:34px;margin:6px 0">« ${P[it[0]].fr} »</div>`;
+ else if(g.mode=='l')top=`<div class="fr">🔊 Écoute la phrase…</div><div class="fr" style="color:var(--mut);margin-top:4px">« ${esc(it[4])} »</div><button class="b s" style="min-width:0;padding:6px 16px;font-size:16px;margin-top:6px" data-a="re">🔊 Réécouter</button>`;
+ else top=`<div class="fr">« ${esc(it[4])} »</div><div class="ar sent" data-a="say" data-t="${esc(it[3])}">${blankSent(it)}</div>`;
+ const hint=L.h||g.mode=='m';
+ app.innerHTML=`<div class="top"><button data-a="home" title="Accueil">🏠</button><span>${'❤️'.repeat(g.lives)}${'🖤'.repeat(3-g.lives)}</span><span class="sp"></span><span id="sc">${g.score}</span><button data-a="pause">⏸ Pause</button></div>
+ <div class="lvt">Niveau ${g.n+1} · ${L.t} · ${g.i+1}/${g.q.length}</div><div class="bar"><i style="width:${g.i/g.q.length*100}%"></i></div>${tmax()?'<div class="bar tbar"><i id="tb" style="width:100%"></i></div>':''}
+ <div class="card">${top}</div>
+ <div class="opts">${opts.map(k=>`<button data-a="pickp" data-v="${k}"><span class="a">${P[k].ar}</span>${hint&&g.mode!='m'?`<small>${P[k].fr}</small>`:''}</button>`).join('')}</div><div id="fb"></div>`;
+ if(g.mode=='l')say(it[3]);
+ clearInterval(TM);const T=tmax();if(T){g.t=T;TM=setInterval(()=>{if(g.paused||g.ans)return;g.t-=.1;const b=$('#tb');if(b)b.style.width=Math.max(0,g.t/T*100)+'%';if(g.t<=0){clearInterval(TM);answer(null)}},100)}}
+function answer(k){const g=G;if(g.ans)return;g.ans=1;clearInterval(TM);const it=g.it,okk=k===it[0];
+ document.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(b.dataset.v==it[0])b.classList.add('ok');else if(b.dataset.v==k)b.classList.add('ko')});
+ if(okk){g.combo++;g.done++;const T=tmax(),bonus=T?Math.round(50*g.t/T):30,pts=Math.round((100+bonus)*(1+Math.min(g.combo-1,4)*.2)/10)*10;g.score+=pts;SFX.ok();toast('+'+pts+(g.combo>2?'  🔥 ×'+g.combo:''));confetti(24)}
+ else{g.lives--;g.combo=0;g.errs++;SFX.bad()}
+ if(g.mode!='s'||true){const s=document.querySelector('.card .sent');if(s)s.innerHTML=hlFull(it)}
+ $('#sc').textContent=g.score;
+ const last=g.lives<=0||g.i>=g.q.length-1;
+ $('#fb').innerHTML=`<div class="fb ${okk?'ok':'ko'}"><h3>${okk?pick(['✅ Bravo !','✅ Excellent !','✅ Très bien !']):(k===null?'⏱ Trop lent !':'❌ Pas tout à fait')} ${okk?'':'La bonne réponse : <span class="ar" style="font-size:26px">'+P[it[0]].ar+'</span> ('+P[it[0]].fr+')'}</h3>${g.mode=='s'?'':`<div class="ar">${hlFull(it)}</div><p>${esc(it[4])}</p>`}<p>💡 ${P[it[0]].tip}</p><div class="row"><button data-a="re">🔊</button><button class="nx" data-a="next">${last?'Terminer ▶':'Suivant ▶'}</button></div></div>`;
+ $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});say(it[3])}
+function next(){const g=G;if(g.lives<=0)return lose();g.i++;if(g.i>=g.q.length)return win();question()}
+function win(){const g=G,s=g.errs==0?3:g.errs<=2?2:1;SV.st[g.n]=Math.max(SV.st[g.n]|0,s);if(!g.L.custom)SV.cur=Math.max(SV.cur,g.n+1);SV.best=Math.max(SV.best,g.score);save();SFX.up();confetti(160);const nx=!g.L.custom&&g.n+1<NL;
+ app.innerHTML=`<div class="center"><h2>Niveau ${g.n+1} réussi !</h2><div class="st">${[1,2,3].map(i=>`<i style="animation-delay:${i*.2}s">${i<=s?'⭐':'☆'}</i>`).join('')}</div><p class="tag">Score : <b style="color:var(--gold)">${g.score}</b> · Record : ${SV.best}</p>${nx?`<button class="b big" data-a="play" data-v="${g.n+1}">Niveau suivant ▶</button>`:'<p class="fr">🏆 Tu connais maintenant les prépositions arabes !</p>'}<button class="b s" data-a="play" data-v="${g.n}">↻ Rejouer</button><button class="b s" data-a="course">📖 Revoir le cours</button><button class="b s" data-a="home">🏠 Accueil</button></div>`}
+function lose(){const g=G;SV.best=Math.max(SV.best,g.score);save();app.innerHTML=`<div class="center"><div class="logo" style="font-size:56px">💔</div><h2>Presque !</h2><p class="tag">Score : <b style="color:var(--gold)">${g.score}</b><br>Relis le cours puis réessaie, chaque erreur t’apprend quelque chose.</p><button class="b big" data-a="play" data-v="${g.n}">↻ Recommencer</button><button class="b s" data-a="course">📖 Revoir le cours</button><button class="b s" data-a="home">🏠 Accueil</button></div>`}
+
+
+/* ---------- Ma voix + Mes phrases ---------- */
+const VR=[];const vi=t=>{let i=VR.indexOf(t);if(i<0){VR.push(t);i=VR.length-1}return i};
+let MR=null,MRK=null;
+const actions=i=>{const t=VR[i];return `<button data-a="vrec" data-v="${i}" title="Enregistrer">${MRK===t?'⏹':'🎤'}</button><button data-a="vplay" data-v="${i}" title="Écouter">▶</button>${REC[t]?`<button data-a="vdel" data-v="${i}" title="Supprimer mon enregistrement">🎙✓</button>`:''}`};
+const vrow=(t,extra='')=>{const i=vi(t);return `<div class="vr" data-vi="${i}"><span class="ar t">${esc(t)}</span><span class="act">${actions(i)}${extra}</span></div>`};
+function refresh(t){const i=VR.indexOf(t);document.querySelectorAll('[data-vi="'+i+'"] .act').forEach(el=>{const x=el.querySelector('[data-a=pdel]');el.innerHTML=actions(i)+(x?x.outerHTML:'')});const c=$('#vcount');if(c)c.textContent=vcount()}
+const allTexts=()=>[...K.map(k=>P[k].ar),...IT.map(x=>x[3])];
+const vcount=()=>{const a=allTexts();return a.filter(t=>REC[t]).length+' / '+a.length+' enregistrés'};
+const apiPost=(path,body,csrf=CFG&&CFG.csrf)=>fetch(CFG.api+path,{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':csrf,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok?r.json():Promise.reject(r));
+function upload(t,bl){toast('Envoi de ta voix…');const f=new FormData();f.append('k',t);f.append('file',bl,'voix');
+ fetch(CFG.api+'/audio',{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':CFG.csrf},body:f}).then(r=>r.ok?r.json():Promise.reject(r)).then(j=>{REC[t]=CFG.api+'/audio?k='+encodeURIComponent(t)+'&v='+j.v;MR=null;MRK=null;refresh(t);toast('Voix enregistrée pour tous les élèves ✓')}).catch(()=>{MR=null;MRK=null;refresh(t);toast('Échec de l’envoi : vérifie ta connexion')})}
+function loadServer(){fetch(CFG.api+'/data',{credentials:'same-origin'}).then(r=>r.json()).then(d=>{SV.cs=d.cs||[];REC={};(d.audio||[]).forEach(a=>REC[a.k]=CFG.api+'/audio?k='+encodeURIComponent(a.k)+'&v='+a.v);rebuildIT();if(!G&&app.querySelector('.logo'))home()}).catch(()=>{})}
+async function toggleRec(t){if(MR&&MRK===t){MR.stop();return}if(MR)MR.stop();stopSay();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[],mr=new MediaRecorder(st);MR=mr;MRK=t;mr.ondataavailable=e=>ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());const bl=new Blob(ch,{type:mr.mimeType||'audio/webm'});
+   if(CFG){upload(t,bl);return}
+   const fr=new FileReader();fr.onload=()=>{REC[t]=fr.result;saveRec();MR=null;MRK=null;refresh(t);toast('Voix enregistrée ✓')};fr.readAsDataURL(bl)};
+  mr.start();refresh(t);setTimeout(()=>{if(MR===mr)mr.stop()},7000)}catch(e){MR=null;MRK=null;refresh(t);toast('Micro indisponible : ouvre le jeu dans ton navigateur et autorise le micro')}}
+function voiceScreen(){VR.length=0;app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>🎤 Ma voix</h2><p class="tag">Enregistre ta voix (7 s maximum) : elle remplace la voix de synthèse partout dans le jeu.<br>Parle clairement, dans un endroit calme.</p><p class="tag" id="vcount">${vcount()}</p>
+<h3 class="h3">Les 9 prépositions</h3><div class="vl">${K.map(k=>vrow(P[k].ar)).join('')}</div>
+<h3 class="h3">Les phrases du jeu</h3><div class="vl">${IT.map(x=>vrow(x[3])).join('')}</div>
+${CFG?'<p class="tag" style="font-size:13px">✅ Tes enregistrements sont sauvegardés sur le serveur : tous tes élèves les entendent, sur n’importe quel appareil.</p>':`<div class="tabs" style="margin-top:8px"><button data-a="exp">💾 Exporter mes phrases et ma voix</button><button data-a="imp">📂 Importer</button></div><p class="tag" style="font-size:13px">Pour que les élèves entendent ta voix sur leur téléphone : exporte le fichier, puis importe-le sur leur appareil.</p>`}</div>`}
+function phrases(){VR.length=0;PEND=null;app.innerHTML=`<div class="top"><button data-a="home">←</button><span class="sp"></span></div><div class="center" style="justify-content:flex-start"><h2>✏️ Mes phrases</h2><p class="tag">Écris une phrase avec les voyelles, sa traduction, puis touche le mot qui contient la préposition.</p>
+<div class="wf"><input id="sa" class="ar" dir="rtl" placeholder="الجملة بالعربية" style="width:100%;font-size:24px"><input id="sf" placeholder="Traduction en français" style="width:100%"><button class="b" data-a="ps2">Suivant : choisir la préposition ▶</button></div><div id="step2" class="wf"></div>
+<button class="b s" data-a="play" data-v="7" ${SV.cs.length?'':'disabled'}>▶ Jouer avec mes phrases</button>
+<h3 class="h3">Mes phrases (${SV.cs.length})</h3><div class="vl">${SV.cs.length?SV.cs.map((x,j)=>vrow(x[3],`<button data-a="pdel" data-v="${j}" title="Supprimer">🗑</button>`)).join(''):'<p class="tag">Aucune phrase pour le moment.</p>'}</div></div>`}
+let PEND=null;
+const mk=w=>w.replace(/[ً-ٰٟـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي');
+const FORM={min:'من',ila:'الي',an:'عن',ala:'علي',fi:'في',hatta:'حتي'},PFX={'ب':'bi','ل':'li','ك':'ka'};
+function step2(){const sa=($('#sa').value||'').trim().replace(/\s+/g,' '),sf=($('#sf').value||'').trim();if(!/[؀-ۿ]/.test(sa)||!sf){toast('Écris la phrase arabe ET sa traduction');return}
+ PEND={sa,sf,w:sa.split(' ')};$('#step2').innerHTML=`<p class="tag" style="margin:4px 0">Touche le mot qui est (ou contient) la préposition :</p><div class="wch">${PEND.w.map((w,i)=>`<button class="ar" data-a="pw" data-v="${i}">${esc(w)}</button>`).join('')}</div>`}
+function addCustom(wi){const {sa,sf,w}=PEND,word=w[wi],n=mk(word);let key=Object.keys(FORM).find(k=>FORM[k]==n),before=w.slice(0,wi).join(' '),st=before?before.length+1:0,rest,len;
+ if(key){rest=w.slice(wi+1).join(' ');len=word.length}
+ else{key=n.length>1?PFX[n[0]]:null;if(!key){toast('Ce mot n’est pas une préposition de la liste');return}
+  let i=1;while(i<word.length&&/[ً-ٰٟ]/.test(word[i]))i++;len=i;let r=word.slice(i);
+  if(key=='li'&&mk(r)[0]=='ل'){r=mk(r)=='له'?'اللَّهِ':'ا'+r}
+  rest=[r,...w.slice(wi+1)].join(' ')}
+ if(SV.cs.some(x=>x[3]==sa)){toast('Cette phrase existe déjà');return}if(SV.cs.length>=100){toast('100 phrases maximum');return}
+ const item=[key,before,rest,sa,sf,[st,len]],done=()=>{SV.cs.push(item);save();rebuildIT();phrases();toast('Phrase ajoutée ✓ · '+P[key].ar+' ('+P[key].fr+')')};
+ if(CFG)apiPost('/phrase',{item}).then(done).catch(()=>toast('Échec de l’enregistrement : réessaie'));else done()}
+function exportAll(){try{const bl=new Blob([JSON.stringify({v:1,cs:SV.cs,rec:REC})],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='mes-phrases-et-voix.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){toast('Export impossible ici')}}
+function importAll(f){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);let n=0;(d.cs||[]).forEach(x=>{if(Array.isArray(x)&&x.length>=6&&!SV.cs.some(y=>y[3]==x[3])){SV.cs.push(x);n++}});Object.assign(REC,d.rec||{});save();saveRec();rebuildIT();toast('Importé ✓ ('+n+' phrase(s), '+Object.keys(d.rec||{}).length+' voix)');voiceScreen()}catch(e){toast('Fichier non valide')}};r.readAsText(f)}
+const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='.json,application/json';fileIn.style.display='none';document.body.appendChild(fileIn);fileIn.onchange=()=>{if(fileIn.files[0])importAll(fileIn.files[0]);fileIn.value=''};
+
+/* ---------- Événements ---------- */
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;au();const a=b.dataset.a,v=b.dataset.v;
+ if(a=='play'){const l=LV[+v];if(l&&(l.custom?SV.cs.length:+v<=SV.cur))newGame(+v)}else if(a=='home'){stopSay();home()}else if(a=='course'){course()}else if(a=='card')card(v)
+ else if(a=='levels')levels();else if(a=='phr')phrases();else if(a=='voice')voiceScreen();else if(a=='ps2')step2();else if(a=='pw')addCustom(+v);else if(a=='pdel'){const x=SV.cs[+v];if(x){const fin=()=>{delete REC[x[3]];saveRec();SV.cs.splice(+v,1);save();rebuildIT();phrases()};if(CFG)apiPost('/phrase/delete',{full:x[3]}).then(fin).catch(()=>toast('Échec : réessaie'));else fin()}}
+ else if(a=='vrec')toggleRec(VR[+v]);else if(a=='vplay'){const t=VR[+v];stopSay();REC[t]?playRec(t):say(t)}else if(a=='vdel'){const t=VR[+v];if(CFG)apiPost('/audio/delete',{k:t}).then(()=>{delete REC[t];refresh(t)}).catch(()=>toast('Échec : réessaie'));else{delete REC[t];saveRec();refresh(t)}}else if(a=='exp')exportAll();else if(a=='imp')fileIn.click();else if(a=='set')settings('home');else if(a=='say')say(b.dataset.t)
+ else if(a=='pickp'){if(G&&!G.ans)answer(v)}else if(a=='next')next();else if(a=='re'){if(G&&G.it)say(G.it[3])}
+ else if(a=='pause'){if(G){G.paused=1;settings('pause')}}
+ else if(a=='resume'){if(!G)return home();G.paused=0;G.ans?next():question()}
+ else if(a=='rate'){SV.rate=+v;save();say('عَلَى الطَّاوِلَةِ');settings(b.dataset.b)}
+ else if(a=='mv'){SV.mv=+v;save();settings(b.dataset.b)}else if(a=='chr'){SV.chr=+v;save();settings(b.dataset.b)}else if(a=='eng'){SV.eng=v;save();say('مِنْ، إِلَى، فِي');settings(b.dataset.b)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.ans&&!G.paused){G.paused=1}else if(!document.hidden&&G)G.paused=0});
+document.addEventListener('keydown',e=>{if(!G||!G.opts)return;if(/^[1-4]$/.test(e.key)&&!G.ans&&G.opts[+e.key-1])answer(G.opts[+e.key-1]);else if((e.key=='Enter'||e.key==' ')&&G.ans&&$('.nx')){e.preventDefault();next()}});
+if(CFG){LV[7].t=CFG.teacher?'Phrases de la classe':'Phrases du professeur';loadServer()}
+home();
+</script></body></html>

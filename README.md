@@ -1,56 +1,55 @@
-# Qaïda Nourania — Version 3 (professeur unique, classe unique)
+# Qaïda Nourania — Version 3.5 (comptes + Al Madaniyya)
 
-## Organisation
-- Un seul compte professeur administrateur, initialisé au premier lancement.
-- Une seule classe : tous les comptes élèves créés par le professeur appartiennent à ce groupe.
-- Chaque élève possède son propre identifiant et son mot de passe.
-- Le professeur consulte les statistiques globales et le détail de chaque élève.
+Plateforme à professeur unique et classe unique : comptes élèves, leçons de Qaïda, Coran et **Al Madaniyya** (12 chapitres vidéo + QCM), avec suivi de l'avancement de chaque élève par le professeur.
 
-## Fonctionnalités de cette version
-- Connexion professeur / élève.
-- Création de comptes élèves avec mot de passe temporaire généré.
-- Changement obligatoire du mot de passe temporaire à la première connexion.
-- Parcours de démonstration en 10 leçons.
-- Affichage des mots arabes vocalisés, audio par synthèse vocale du navigateur.
-- Saisie en arabe et clavier virtuel (lettres et signes vocaliques).
-- Vérification exacte du texte normalisé Unicode, sans supprimer les harakats.
-- Enregistrement de chaque tentative et de chaque réussite dans SQLite.
-- Tableau de bord professeur avec statistiques et détail par élève.
-- **Coran — Apprentissage** (3.1, mis à jour en 3.2 : toutes les sourates, objectif du jour libre avec bouton « Aller au verset » ; 3.3 : liste des sourates validées, versets validés et taux de réussite de la sourate en cours ; 3.4 : vue professeur détaillée par élève — exercices (essais, réussites, exercices travaillés/maîtrisés, leçons, détail par leçon) et Coran (nombre et noms des sourates validées, sourate en cours avec versets validés)) : les 114 sourates (filtres : Al-Mulk → An-Nas, Tabarak, ʿAmma, 1 à 66). Quatre modes (progressif, trous, test, écoute-répète-vérifie), récitation verset par verset de Mahmoud Khalil Al-Hosari, répétitions, lecture continue, objectif du jour. Chaque élève marque ses versets « validés » ; la progression est enregistrée dans SQLite (table `quran_progress`) et visible par le professeur (liste des élèves et détail).
+## Nouveautés 3.5
+- **Al Madaniyya** intégré (menu « Al Madaniyya » côté élève) : 12 chapitres, vidéo de la playlist + QCM de 5 questions ; chapitre validé à partir de 80 %. Chapitres libres (ordre au choix).
+- **Suivi professeur** : colonne « Al Madaniyya » dans la liste des élèves (chapitres validés, QCM passés, moyenne des meilleurs scores) et section détaillée par élève (statut, meilleur / dernier score, essais, 30 derniers QCM).
+- Mêmes comptes pour tout : un seul identifiant par élève pour Qaïda, Coran et Al Madaniyya.
+- **Persistance** : si `DATABASE_URL` (PostgreSQL) est défini, les données y sont stockées durablement (indispensable sur Render, dont le disque est éphémère). Sinon SQLite local (`qaida.db`).
+- Nouvelles tables `madania_progress` et `madania_attempts` (créées automatiquement, sans toucher aux anciennes).
 
-## Installation locale (Windows)
-1. Installe Python 3.10 ou plus récent.
-2. Décompresse le ZIP.
-3. Ouvre PowerShell dans le dossier `qaida_nourania`.
-4. Crée l'environnement :
-   `python -m venv .venv`
-5. Active-le :
-   `.venv\Scripts\Activate.ps1`
-6. Installe les dépendances :
-   `pip install -r requirements.txt`
-7. Configure les variables avant le premier lancement :
-   ```powershell
-   $env:SECRET_KEY="remplace-par-une-cle-aleatoire-longue"
-   $env:TEACHER_USERNAME="professeur"
-   $env:TEACHER_PASSWORD="un-mot-de-passe-long-et-unique"
-   python app.py
-   ```
-8. Ouvre `http://127.0.0.1:5000`.
+## Installation locale
+```
+python -m venv .venv
+.venv\Scripts\Activate.ps1         (Linux/Mac : source .venv/bin/activate)
+pip install -r requirements.txt
+$env:SECRET_KEY="une-cle-aleatoire-longue"
+$env:TEACHER_USERNAME="professeur"
+$env:TEACHER_PASSWORD="un-mot-de-passe-long-et-unique"
+python app.py
+```
+Puis http://127.0.0.1:5000
 
-Le compte professeur est créé au premier démarrage si `TEACHER_PASSWORD` est défini. Garde ces identifiants privés.
+## Déploiement sur Render
+1. Crée une base PostgreSQL Render et copie son *Internal Database URL* dans la variable `DATABASE_URL` du service web.
+2. Définis aussi `SECRET_KEY`, `TEACHER_USERNAME`, `TEACHER_PASSWORD`, `COOKIE_SECURE=1`.
+3. Commande de démarrage : `gunicorn app:app` (déjà dans `Procfile`).
+Attention : une base PostgreSQL gratuite de Render expire après 30 jours ; pour un usage réel, prends un plan payant.
 
-## Déploiement sur Internet
-Ce ZIP ne constitue pas encore un site public. Pour que les élèves se connectent depuis chez eux ou l'établissement, il faut déployer l'application sur un hébergeur compatible Flask, configurer les variables d'environnement et activer HTTPS.
-Pour un usage réel, utilise une base PostgreSQL ou un stockage persistant, définis `COOKIE_SECURE=1`, protège les secrets, effectue des sauvegardes et limite les tentatives de connexion.
+## Fichiers
+- `app.py` : application Flask · `madania_data.py` : chapitres et QCM Al Madaniyya (à valider par l'enseignant) · `quran_data.py` : sourates · `templates/` : pages.
 
-## Coran : sources externes
-- Le texte arabe est chargé dans le navigateur de l'élève depuis `api.alquran.cloud` (secours : `api.quran.com`) puis conservé dans le navigateur. La récitation est lue depuis `everyayah.com` (dossier `Husary_128kbps`, secours `Husary_64kbps`). L'appareil de l'élève contacte donc ces services tiers ; à mentionner dans la politique de confidentialité. Si vous ajoutez une politique CSP, autorisez ces trois hôtes (connect-src, media-src).
-- Seul le texte de la sourate 74 est embarqué dans la page, comme solution de secours. Pour un usage sans dépendance externe, hébergez vous-même le texte et les fichiers audio.
-- Le texte et l'audio doivent être validés par un enseignant avant usage pédagogique.
+## Limites
+- Les QCM Al Madaniyya sont des questions de démonstration à faire valider par un enseignant ; la lecture orale n'est pas évaluée.
+- La vidéo affichée par chapitre dépend de l'ordre de la playlist YouTube (12 vidéos supposées dans l'ordre des chapitres) : à vérifier.
+- Le texte et l'audio du Coran viennent de services tiers (voir l'ancien README : api.alquran.cloud, everyayah.com).
+- Avant usage avec des mineurs : politique de confidentialité, autorisations des familles, sauvegardes.
 
-## Limites importantes
-- Les mots et la progression sont un contenu de démonstration à faire valider par un enseignant compétent en Qaïda Nourania.
-- L'audio utilise la voix arabe installée sur l'appareil ; sa qualité et sa prononciation pédagogique ne sont pas garanties. Des enregistrements validés par un enseignant sont préférables.
-- La comparaison est stricte après normalisation Unicode NFC et retrait du tatwîl. Elle compare les caractères et signes vocaliques ; elle ne réalise pas encore une analyse linguistique des variantes d'écriture.
-- Le correcteur indique les caractères saisis qui correspondent ou non à la référence, mais l'alignement visuel reste un outil d'aide et non un diagnostic linguistique.
-- Avant toute utilisation avec des mineurs, prévoir la protection des données, une information adaptée, les autorisations requises par l'établissement/familles et une politique de confidentialité.
+## v4.4 : jeu des prépositions (حروف الجر) avec phrases et voix du professeur
+
+- Nouveau jeu `games/horouf_al_jarr.html`, accessible dans **Cours d'arabe → Jeux** et depuis le cours « Le petit mot : les prépositions ».
+- Le **professeur** ajoute ses phrases (« Phrases de la classe ») et enregistre sa voix (« Ma voix ») directement dans le jeu : tout est enregistré **dans la base de données** (tables `jarr_phrases` et `jarr_audio`) et **tous les élèves l'entendent**, sur n'importe quel appareil, sans export ni import.
+- Les élèves ne peuvent que jouer (lecture seule, vérifié côté serveur : 403 pour toute écriture).
+- Micro : l'enregistrement demande l'autorisation du navigateur (HTTPS requis : c'est le cas sur Render).
+- Les enregistrements sont stockés en base (≈ 20-60 Ko chacun, 600 Ko maximum). Avec la base PostgreSQL gratuite de Render, pense à la durée de vie de 30 jours.
+- Aucune migration à faire : les tables sont créées automatiquement au démarrage ; les comptes élèves ne changent pas.
+
+## v4.5 : conjugaison + Harfy dans « Jeux d'apprentissage »
+
+- **🔄 La conjugaison** (`games/conjugaison.html`) : tableaux de conjugaison (12 verbes réguliers, passé / présent / impératif, avec les parties qui changent en couleur) et 9 niveaux de jeu (conjuguer, reconnaître le temps, trouver le pronom, chrono). Lien aussi à la fin du cours « Le verbe ».
+  - Le professeur ajoute ses **propres verbes réguliers** (racine de 3 lettres + voyelle du présent) : le jeu fabrique les 3 temps ; les élèves les retrouvent (niveau « Verbes du professeur »). Table `conj_verbs`.
+  - Le professeur enregistre sa voix **sur chaque forme** pendant qu'il joue (bouton 🎤 sous la réponse).
+- **🫧 Harfy** (`games/harfy.html`) : lettres, voyelles, tanwin, madd, mots. Le professeur gère les « Mots de la classe » (table `harfy_words`) et « Ma voix » (28 lettres, mots du jeu, mots de la classe).
+- Les enregistrements de voix de tous les jeux sont dans la même table `jarr_audio` : un même mot enregistré une fois est entendu dans tous les jeux.
+- Élèves : lecture seule (le serveur refuse toute écriture : 403). Aucune migration : les tables se créent au démarrage.

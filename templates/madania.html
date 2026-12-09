@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block head %}<style>
+.mb{height:8px;background:#e3e8ee;border-radius:9px;overflow:hidden;margin:8px 0}.mb i{display:block;height:100%;background:#155b49}
+.ch.done{border-color:#7cc5a5;background:#f3fbf7}.ch small{display:block}
+.st{font-size:13px;font-weight:700}.st.ok{color:#146c43}.st.cur{color:#9a6700}
+</style>{% endblock %}{% block content %}
+<div class="top"><div><h1>Al Madaniyya</h1><p class="muted">Apprends à lire l'arabe en 12 chapitres : regarde la vidéo, puis passe le QCM. Un chapitre est validé à partir de <b>{{pass_pct}} %</b>.</p></div><span class="pill">{{n_done}}/{{lessons|length}} validés</span></div>
+<section class="card"><div class="mb"><i style="width:{{(n_done*100/lessons|length)|round|int}}%"></i></div><small class="muted">Tu peux travailler les chapitres dans l'ordre que tu veux.</small></section>
+<div class="grid">{% for l in lessons %}{% set p=prog.get(loop.index0) %}
+<div class="metric ch {{'done' if p and p.validated}}"><span class="pill">Chapitre {{loop.index}}</span>
+<h2 style="margin:8px 0 4px">{{l.title}}</h2>
+{% if p and p.validated %}<span class="st ok">✅ Validé · meilleur score {{p.best_score}} %</span>{% elif p and p.attempts %}<span class="st cur">🟡 En cours · meilleur score {{p.best_score}} %</span>{% else %}<span class="st muted">À commencer</span>{% endif %}
+{% if p %}<small class="muted">{{p.attempts}} essai{{'s' if p.attempts>1}}</small>{% endif %}
+<p><a class="btn {{'light' if p and p.validated}}" href="{{url_for('madania_lesson',idx=loop.index0)}}">{{'Revoir' if p and p.validated else 'Ouvrir le chapitre'}}</a></p></div>{% endfor %}</div>{% endblock %}

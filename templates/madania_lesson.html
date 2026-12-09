@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block head %}<style>
+.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.q{padding:14px 0;border-top:1px solid #e5e9f0}.q b{display:block;margin-bottom:6px}
+.opt{display:flex;gap:9px;align-items:flex-start;margin:6px 0;font-weight:500;padding:8px 10px;border:1px solid #e5e9f0;border-radius:10px;cursor:pointer}
+.opt input{width:auto;margin:3px 0 0}
+.opt.good{border-color:#16834a;background:#eaf7ef}.opt.bad{border-color:#b42318;background:#fff0ee}
+.mk{font-weight:800}.mk.good{color:#146c43}.mk.bad{color:#a12b24}
+.res{border-left:5px solid #155b49}.res.ko{border-color:#b42318}
+</style>{% endblock %}{% block content %}
+<p><a href="{{url_for('madania')}}">← Tous les chapitres</a></p>
+<section class="card"><span class="pill">{{lesson.book}} sur {{MAD_N}}</span><h1 style="margin-top:8px">{{lesson.title}}</h1>
+<p class="muted">Vidéo : {{lesson.video}}</p>
+{% if video_id %}<iframe class="vid" src="https://www.youtube-nocookie.com/embed/{{video_id}}?rel=0" title="Vidéo du chapitre {{idx+1}} : {{lesson.video}}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+<p><a href="{{playlist_url}}" target="_blank" rel="noopener">Ouvrir la playlist complète sur YouTube</a> (vidéo n° {{idx+1}})</p>
+{% else %}<p><a class="btn" href="https://www.youtube.com/playlist?list={{playlist_id}}" target="_blank" rel="noopener">▶ Voir la vidéo n° {{idx+1}} sur YouTube</a></p>
+<p class="muted">Dans la playlist, ouvre la vidéo n° {{idx+1}} : « {{lesson.video}} ».</p>
+{% endif %}
+{% if prog %}<p class="muted">Meilleur score : <b>{{prog.best_score}} %</b> · {{prog.attempts}} essai{{'s' if prog.attempts>1}}{% if prog.validated %} · <b>chapitre validé ✅</b>{% endif %}</p>{% endif %}</section>
+{% if result %}<section class="card res {{'' if result.ok else 'ko'}}" id="resultat"><h2>Résultat : {{result.score}} % ({{result.correct}}/{{result.total}})</h2>
+<p>{% if result.ok %}Bravo, chapitre validé ! {% if nxt is not none %}Tu peux passer au chapitre suivant ou choisir un autre chapitre.{% endif %}{% else %}Il faut au moins {{pass_pct}} %. Regarde la vidéo à nouveau, relis les questions marquées ✘ et réessaie.{% endif %}</p>
+<p>{% if nxt is not none and result.ok %}<a class="btn" href="{{url_for('madania_lesson',idx=nxt)}}">Chapitre suivant ▶</a> {% endif %}<a class="btn light" href="{{url_for('madania')}}">Tous les chapitres</a></p></section>
+<script>document.getElementById('resultat').scrollIntoView({block:'start'})</script>{% endif %}
+<section class="card"><h2>QCM de validation</h2><p class="muted">{{lesson.questions|length}} questions · {{pass_pct}} % minimum</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token}}">
+{% for q in lesson.questions %}{% set qi=loop.index0 %}<div class="q"><b>{{loop.index}}. {{q[0]}} {% if result %}<span class="mk {{'good' if result.marks[qi] else 'bad'}}">{{'✔' if result.marks[qi] else '✘'}}</span>{% endif %}</b>
+{% for o in q[1] %}<label class="opt {{('good' if result.marks[qi] else 'bad') if result and result.chosen[qi]==loop.index0}}"><input type="radio" name="q{{qi}}" value="{{loop.index0}}" required {{'checked' if result and result.chosen[qi]==loop.index0}}><span>{{o}}</span></label>{% endfor %}</div>{% endfor %}
+<p><button class="btn">Valider mes réponses</button></p></form></section>{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block head %}<style>
+.w3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.w3 a,.w3 div{display:block;border:3px solid;border-radius:20px;padding:18px;text-align:center;text-decoration:none;color:var(--ink);background:#fff}
+.w3 .ar{text-align:center;font-size:40px;display:block}.w3 a:hover{background:#f7fbf9}.w3 b{display:block;font-size:19px}.w3 small{display:block;margin-top:4px}
+.w3 .n{border-color:#2f7de1;color:#2f7de1}.w3 .v{border-color:#16a05d;color:#16a05d}.w3 .h{border-color:#e08a00;color:#e08a00}.w3 .soon{opacity:.55;border-color:#cfd8e0;color:#5d6b7c}.w3 .p{border-color:#7a4fd6;color:#7a4fd6}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lvl{background:var(--deep);color:#fff;border-radius:10px;padding:2px 10px;font-weight:900;font-size:13px}
+.tabs{display:flex;background:#eef2f1;border-radius:99px;padding:4px;margin:14px 0}.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:99px;font:inherit;font-weight:900;cursor:pointer;color:var(--muted)}.tabs button.on{background:var(--deep);color:#fff}
+.dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:30px;height:6px;border-radius:9px;background:#dde5e3}.dots i.on{background:var(--sun)}
+.screen{display:none}.screen.on{display:block}.screen h2{font-size:23px}.screen li{margin:6px 0}
+.nav{display:flex;justify-content:space-between;margin-top:16px}.nav .btn[disabled]{opacity:.4;pointer-events:none}
+.tw{overflow-x:auto}.tb{min-width:420px;font-size:16px}.tb td,.tb th{padding:8px 10px;white-space:nowrap}.tb .ar{font-size:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chips button{border:2px solid #cfd8e0;background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer}.chips button.on{background:var(--sun);border-color:var(--sun)}
+.score{font-weight:900;font-size:18px;margin:10px 0}.xr{display:grid;grid-template-columns:70px 1fr;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.xr .lg{font-size:24px}.xr .q{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.xr .q .ar{font-size:30px}.xr .ch{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid #cfd8e0;background:#fff;border-radius:14px;padding:6px 16px;font:30px "Noto Naskh Arabic","Amiri",serif;cursor:pointer;direction:rtl}.opt:hover{border-color:var(--green)}.opt.good{background:#eaf7ef;border-color:#16a05d}.opt.bad{background:#fff0ee;border-color:#e0453a}.opt:disabled{cursor:default}.opt.fr{font:800 17px Nunito,system-ui,sans-serif;direction:ltr}
+</style>{% endblock %}
+{% block content %}
+{% if mode=='hub' %}
+<p><a href="{{ url_for('dashboard') }}">← Mon espace</a></p>
+<section class="card"><h1>🔤 Cours d’arabe</h1><p>Choisis ce que tu veux travailler aujourd’hui.</p>
+<div class="w3"><a class="v" href="{{ url_for('lire_ecrire') }}"><span class="ar">✍️</span><b>Lire et écrire</b><small>{{ le_done }} leçon(s) réussie(s) sur {{ le_total }}</small></a>
+<a class="n" href="{{ url_for('madania') }}"><span class="ar">🎬</span><b>Al Madaniyya</b><small>{{ mad_done }} chapitre(s) validé(s) sur {{ mad_total }}</small></a>
+<a class="h" href="{{ url_for('arabe_grammaire') }}"><span class="ar">📚</span><b>Grammaire et conjugaison</b><small>le nom, le verbe, les prépositions</small></a>
+<a class="p" href="{{ url_for('arabe_niveaux') }}"><span class="ar">🏆</span><b>Niveaux 1 à 10</b><small>10 niveaux, du plus facile au plus difficile</small></a>
+<a class="n" href="{{ url_for('arabe_jeux') }}"><span class="ar">🎮</span><b>Jeux d’apprentissage</b><small>apprends en t’amusant</small></a></div></section>
+{% elif mode=='levels' %}
+<p><a href="{{ url_for('arabe') }}">← Cours d’arabe</a></p>
+<section class="card"><h1>🏆 Niveaux 1 à 10</h1><p>Du plus facile au plus difficile. Commence au niveau 1 et monte à ton rythme.</p>
+<div class="w3">{% for x in lv %}{% if x.ok %}<a class="p" href="{{ url_for('arabe_niveau',n=x.n) }}"><span class="ar">{{ x.n }}</span><b>{{ x.title }}</b><small>{{ 'Niveau actuel' if x.n==cur else 'Disponible' }}</small></a>{% else %}<div class="soon"><span class="ar">🔒</span><b>Niveau {{ x.n }}</b><small>ouvre le {{ x.date }}</small></div>{% endif %}{% endfor %}</div></section>
+{% elif mode=='games' %}
+<p><a href="{{ url_for('arabe') }}">← Cours d’arabe</a></p>
+<section class="card"><h1>🎮 Jeux d’apprentissage</h1><p>Joue pour réviser les lettres et les mots.</p>
+<div class="w3">{% for k,g in games.items() %}<a class="p" href="{{ url_for('arabe_jeu',name=k) }}"><span class="ar">{{ g[2] }}</span><b>{{ g[0] }}</b><small>{{ g[3] }}</small></a>{% endfor %}</div></section>
+{% elif mode=='game' %}
+<p><a href="{{ url_for('arabe_jeux') }}">← Les jeux</a></p>
+<section class="card" style="padding:10px"><h2 style="margin:6px 10px">{{ game[2] }} {{ game[0] }}</h2>
+<iframe src="{{ url_for('arabe_jeu_frame',name=gname) }}" title="{{ game[0] }}" style="width:100%;height:78vh;min-height:520px;border:0;border-radius:16px;background:#0a1226" allow="autoplay; microphone" loading="lazy"></iframe><p style="margin:6px 12px"><small><a href="{{ url_for('arabe_jeu_frame',name=gname) }}" target="_blank" rel="noopener">↗ Ouvrir en plein écran</a>{% if user and user['role']=='teacher' and gname=='jarr' %} · 🎤 Professeur : pour enregistrer ta voix, autorise le micro (cadenas du navigateur) ; tes phrases et enregistrements sont partagés avec tous les élèves.{% endif %}</small></p></section>
+{% elif not course %}
+<p><a href="{{ url_for('arabe') }}">← Cours d’arabe</a></p>
+<section class="card"><div class="head"><div><span class="lvl">A1</span> <b>Leçon 1</b></div></div><h1>Les 3 sortes de mots</h1>
+<p>En arabe, <b>chaque mot</b> est de l’une de ces 3 sortes. Touche-en une pour ouvrir son cours.</p>
+<div class="w3"><a class="n" href="{{ url_for('arabe_cours',kind='nom') }}"><span class="ar">اِسْم</span><b>Le nom</b><small>il nomme ou décrit</small></a>
+<a class="v" href="{{ url_for('arabe_cours',kind='verbe') }}"><span class="ar">فِعْل</span><b>Le verbe</b><small>il dit une action</small></a>
+<a class="h" href="{{ url_for('arabe_cours',kind='harf') }}"><span class="ar">حَرْف</span><b>Le petit mot</b><small>il relie les mots</small></a></div></section>
+{% else %}
+<p><a href="{{ url_for('arabe_niveaux') if course.only_ex else url_for('arabe_grammaire') }}">← {{ 'Les niveaux' if course.only_ex else 'Les 3 sortes de mots' }}</a></p>
+<section class="card" style="border-color:{{ course.color }}"><div class="head"><div><span class="lvl">A1</span> <b>{{ course.title }}</b></div><span class="ar" style="font-size:30px">{{ course.ar }}</span></div>
+<div class="tabs" {{ 'hidden' if course.only_ex }}><button class="on" id="tc">Cours</button><button id="te">Exercices</button></div>
+<div id="cours"><div class="dots">{% for s in course.screens %}<i></i>{% endfor %}</div>
+{% for t,h in course.screens %}<div class="screen"><small>Écran {{ loop.index }} sur {{ course.screens|length }}</small><h2>{{ t }}</h2>{{ h|safe }}</div>{% endfor %}
+<div class="nav"><button class="btn light" id="prev">← Avant</button><button class="btn" id="next">Suite →</button></div></div>
+<div id="exos" hidden><p class="muted">Touche la bonne réponse. Chaque ligne se corrige tout de suite.</p><div class="chips" id="chips"></div><h2 id="xt"></h2><div class="score" id="sc"></div><div id="xl"></div><p><button class="btn light" id="redo">Recommencer</button></p></div>
+</section>
+<script>
+const EX={{ course.ex|tojson }};
+const S=[...document.querySelectorAll('.screen')],D=[...document.querySelectorAll('.dots i')];let i=0;
+function show(n){i=n;S.forEach((s,k)=>s.classList.toggle('on',k===n));D.forEach((d,k)=>d.classList.toggle('on',k<=n));prev.disabled=n===0;next.textContent=n===S.length-1?'Aux exercices ▶':'Suite →'}
+next.onclick=()=>i<S.length-1?show(i+1):tab(1);prev.onclick=()=>show(i-1);show(0);
+function tab(x){cours.hidden=!!x;exos.hidden=!x;tc.classList.toggle('on',!x);te.classList.toggle('on',!!x);if(x&&!xl.innerHTML)load(0)}
+tc.onclick=()=>tab(0);te.onclick=()=>tab(1);
+EX.forEach((e,k)=>{const b=document.createElement('button');b.textContent=e.title;b.onclick=()=>load(k);chips.appendChild(b)});
+let cur=0,ok=0,done=0;
+function load(k){cur=k;ok=0;done=0;[...chips.children].forEach((c,j)=>c.classList.toggle('on',j===k));const e=EX[k];xt.textContent=e.title;xl.innerHTML='';upd();
+e.rows.forEach(r=>{const d=document.createElement('div');d.className='xr';d.innerHTML=`<div class="lg">${r.a}</div><div class="q"><span class="ar">${r.b}</span><small>${r.c}</small></div><div class="ch"></div>`;
+r.choices.forEach(c=>{const o=document.createElement('button');o.className='opt'+(/[\u0600-\u06FF]/.test(c)?'':' fr');o.textContent=c;o.onclick=()=>{const g=c===r.answer;[...d.querySelectorAll('.opt')].forEach(x=>{x.disabled=true;if(x.textContent===r.answer)x.classList.add('good')});if(!g)o.classList.add('bad');done++;if(g)ok++;upd()};d.querySelector('.ch').appendChild(o)});xl.appendChild(d)})}
+function upd(){const t=EX[cur].rows.length;sc.textContent=done<t?`Score : ${ok} / ${done} répondu(s) sur ${t}`:`Terminé : ${ok} / ${t} ${ok===t?'🌟 Parfait !':ok>=t*0.8?'👏 Très bien !':'💪 Réessaie pour progresser'}`}
+redo.onclick=()=>load(cur);
+{% if course.only_ex %}chips.hidden=true;tab(1);{% endif %}
+</script>
+{% endif %}{% endblock %}
