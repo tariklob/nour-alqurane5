@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block head %}<style>
+.vrow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin:6px 0;background:#fff;flex-wrap:wrap}
+.vrow.has{border-color:#16a05d}
+.vrow .ar{font-size:28px;flex:1;min-width:120px;text-align:right}.vrow .act{display:flex;gap:6px}
+.vrow button,.sbtn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;font-size:16px;cursor:pointer;font-weight:800}
+.vrow button.on{background:#ffe3e3;border-color:#e44}.vrow button.ok{border-color:#16a05d;color:#0b5a32}
+.cnt{font-weight:800;color:var(--green)}
+.bar{height:10px;border-radius:99px;background:#e4e8ef;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:#16a05d;width:0}
+.sec-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:800;color:#555}
+summary{cursor:pointer;padding:6px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#sess{position:sticky;top:0;z-index:20;background:#fffbe6;border:2px solid #f0c040;border-radius:16px;padding:12px;margin:10px 0;text-align:center}
+#sess[hidden]{display:none}
+#sess .big{font-size:48px;line-height:1.5;direction:rtl}
+#sess .rb{font-size:20px;padding:10px 22px;border-radius:14px;border:0;background:#e44;color:#fff;font-weight:800;cursor:pointer}
+#sess .rb.on{background:#16a05d}
+</style>{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('dashboard') }}">← Espace professeur</a></p>
+<h1>🎤 Toutes mes voix</h1>
+<p class="muted">Chaque texte lu à voix haute dans l'application est listé ici. Quand tu l'enregistres, <b>ta voix remplace la voix de synthèse</b> pour tous tes élèves, dans tous les cours et jeux. Un texte non enregistré garde la voix de synthèse. Parle clairement, dans un endroit calme, et autorise le micro quand le navigateur le demande (7 secondes maximum par texte).</p>
+<p>Enregistrés : <span class="cnt" id="count">…</span></p><div class="bar"><i id="barf"></i></div>
+
+<div id="sess" hidden>
+  <div class="chip" id="sinfo"></div>
+  <div class="big ar" id="sword"></div>
+  <button class="rb" id="srec" type="button">🎤 Enregistrer</button>
+  <button class="sbtn" id="splay" type="button">▶ Écouter</button>
+  <button class="sbtn" id="sskip" type="button">Passer ⏭</button>
+  <button class="sbtn" id="sstop" type="button">✖ Arrêter</button>
+</div>
+
+<div class="tools"><label><input type="checkbox" id="onlyMissing"> Afficher seulement les textes non enregistrés</label></div>
+
+{% for sid,icon,title,note,groups in sections %}
+<section class="card" data-sec="{{ sid }}"><div class="sec-h"><h2>{{ icon }} {{ title }}</h2><span class="chip" data-cnt="{{ sid }}"></span></div>
+<p class="muted">{{ note }}</p>
+<button class="sbtn" type="button" data-chain="{{ sid }}">▶▶ Enregistrer à la suite les textes manquants</button>
+{% for gname,items in groups %}<details><summary><b>{{ gname }}</b> <span class="chip" data-gcnt></span></summary>
+{% for w in items %}<div class="vrow" data-t="{{ w }}"><span class="ar">{{ w }}</span><span class="act"></span></div>{% endfor %}</details>{% endfor %}</section>
+{% endfor %}
+
+<section class="card" data-sec="others"><div class="sec-h"><h2>➕ Autres textes</h2><span class="chip" data-cnt="others"></span></div>
+<p class="muted">Écris un mot ou une phrase arabe (avec les voyelles), puis enregistre-le. Tout enregistrement est partagé entre tous les jeux.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="nw" class="ar" dir="rtl" lang="ar" placeholder="كِتَابٌ" style="flex:1;min-width:180px;font-size:24px"><button class="btn" id="addw" type="button">Ajouter</button></div>
+<div id="others">{% for w in others %}<div class="vrow" data-t="{{ w }}"><span class="ar">{{ w }}</span><span class="act"></span></div>{% endfor %}</div></section>
+
+<script>window.VOIX_CFG={teacher:true,csrf:{{ csrf_token|tojson }}};</script><script src="{{ url_for('voix_js') }}"></script>
+<script>
+const $=id=>document.getElementById(id);
+let chain=null;   /* session d'enregistrement à la suite */
+function render(row){const t=row.dataset.t,a=row.querySelector('.act');
+  a.innerHTML='<button class="rec'+(VOIX.recording(t)?' on':'')+'" type="button">'+(VOIX.recording(t)?'⏹ Arrêter':'🎤')+'</button><button class="pl" type="button" '+(VOIX.has(t)?'':'disabled')+'>▶</button>'+(VOIX.has(t)?'<button class="dl ok" type="button" title="Supprimer mon enregistrement">✓ 🗑</button>':'');
+  row.classList.toggle('has',VOIX.has(t));
+  a.querySelector('.rec').onclick=()=>VOIX.toggle(t,upd);a.querySelector('.pl').onclick=()=>VOIX.play(t);
+  const d=a.querySelector('.dl');if(d)d.onclick=()=>{if(confirm('Supprimer cet enregistrement ?'))VOIX.del(t,upd)};
+  row.hidden=$('onlyMissing').checked&&VOIX.has(t)&&!VOIX.recording(t);}
+function upd(){
+  const rows=[...document.querySelectorAll('.vrow')];rows.forEach(render);
+  const uniq=[...new Set(rows.map(r=>r.dataset.t))],n=uniq.filter(t=>VOIX.has(t)).length;
+  $('count').textContent=n+' / '+uniq.length+' textes';$('barf').style.width=(uniq.length?100*n/uniq.length:0)+'%';
+  document.querySelectorAll('[data-cnt]').forEach(el=>{const r=[...el.closest('section').querySelectorAll('.vrow')],u=[...new Set(r.map(x=>x.dataset.t))];el.textContent=u.filter(t=>VOIX.has(t)).length+' / '+u.length});
+  document.querySelectorAll('details').forEach(d=>{const u=[...new Set([...d.querySelectorAll('.vrow')].map(x=>x.dataset.t))],c=d.querySelector('[data-gcnt]');if(c)c.textContent='('+u.filter(t=>VOIX.has(t)).length+'/'+u.length+')'});
+  if(chain)sessUI();}
+function nextMissing(){const rows=[...chain.rows];while(chain.i<rows.length&&VOIX.has(rows[chain.i]))chain.i++;return chain.i<rows.length?rows[chain.i]:null}
+function sessUI(){const t=nextMissing();
+  if(!t){$('sess').hidden=true;chain=null;return}
+  $('sess').hidden=false;$('sword').textContent=t;const left=[...chain.rows].filter(x=>!VOIX.has(x)).length;
+  $('sinfo').textContent=left+' texte'+(left>1?'s':'')+' à enregistrer dans cette section';
+  const on=VOIX.recording(t);$('srec').textContent=on?'⏹ Terminer':'🎤 Enregistrer';$('srec').classList.toggle('on',on);$('splay').disabled=!VOIX.has(t);}
+document.querySelectorAll('[data-chain]').forEach(b=>b.onclick=()=>{
+  const sec=b.closest('section'),rows=[...new Set([...sec.querySelectorAll('.vrow')].map(r=>r.dataset.t))];
+  chain={rows:rows,i:0};sessUI();$('sess').scrollIntoView({behavior:'smooth',block:'start'});});
+$('srec').onclick=()=>{if(chain){const t=nextMissing();if(t)VOIX.toggle(t,upd)}};
+$('splay').onclick=()=>{if(chain){const t=nextMissing();if(t)VOIX.play(t)}};
+$('sskip').onclick=()=>{if(chain){const t=nextMissing();if(t){chain.rows=chain.rows.filter(x=>x!==t).concat([t]);chain.i=0;chain.skip=(chain.skip||0)+1;if(chain.skip>chain.rows.length){$('sess').hidden=true;chain=null;return}sessUI()}}};
+$('sstop').onclick=()=>{chain=null;$('sess').hidden=true;};
+$('onlyMissing').onchange=upd;
+VOIX.ready.then(upd);upd();
+$('addw').onclick=()=>{const i=$('nw'),v=i.value.trim();if(!/[؀-ۿ]/.test(v)||v.length>200)return;
+  if([...document.querySelectorAll('.vrow')].some(r=>r.dataset.t===v)){i.value='';return}
+  const d=document.createElement('div');d.className='vrow';d.dataset.t=v;d.innerHTML='<span class="ar"></span><span class="act"></span>';d.querySelector('.ar').textContent=v;$('others').prepend(d);i.value='';upd();};
+</script>
+{% endblock %}
