@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title or "Qaïda Nourania" }}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet"><script>
+window.LAMP=(function(){
+var COL=["#8ef0b4","#ffd166","#ffa94d","#ff9ecf","#c3a6ff","#7cc4ff","#7ff0e6",null];
+function hue(hx){var r=parseInt(hx.slice(1,3),16)/255,g=parseInt(hx.slice(3,5),16)/255,b=parseInt(hx.slice(5,7),16)/255,m=Math.max(r,g,b),n=Math.min(r,g,b),d=m-n,h=0;if(d){h=m===r?((g-b)/d)%6:m===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);if(h<0)h+=360}return h}
+function theme(i){var c=COL[i];if(i===0)return{deep:"#0c3b3a",green:"#0f6b57",green2:"#16a05d",pale:"#e3f6ee",bg:"#f2f8f6"};
+if(c===null)return{deep:"#1d2229",green:"#4a5461",green2:"#5f6b79",pale:"#eceff3",bg:"#eef0f3"};
+var h=hue(c);return{deep:"hsl("+h+",55%,15%)",green:"hsl("+h+",68%,28%)",green2:"hsl("+h+",62%,36%)",pale:"hsl("+h+",60%,93%)",bg:"hsl("+h+",35%,96%)"}}
+function apply(i){var t=theme(i),st=document.documentElement.style;st.setProperty("--deep",t.deep);st.setProperty("--green",t.green);st.setProperty("--green2",t.green2);st.setProperty("--pale",t.pale);st.setProperty("--bgp",t.bg);st.setProperty("--lc",COL[i]||"#3a3f46")}
+var i=0;try{var v=parseInt(localStorage.getItem("lamp2"),10);if(v>=0&&v<COL.length)i=v}catch(e){}
+apply(i);return{COL:COL,apply:apply,get i(){return i},set i(v){i=v}}})();
+</script>
+<style>
+:root{--green:#0f6b57;--green2:#16a05d;--bgp:#f2f8f6;--deep:#0c3b3a;--pale:#e3f6ee;--ink:#1d2a3a;--muted:#5d6b7c;--line:#e3e9ef;--sun:#ffc233;--sky:#2f7de1;--coral:#ff6b5b}*{box-sizing:border-box}
+body{margin:0;background:var(--bgp);transition:background .5s;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+header{background:var(--deep);transition:background .5s;color:#fff;padding:14px max(18px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900;color:var(--sun)}header small{color:#bfe3d9}header a{color:#fff;text-decoration:none;font-weight:800;padding:6px 12px;border-radius:99px;background:#ffffff1a;display:inline-block;margin:2px}header a:hover{background:#ffffff33}
+main{max-width:1080px;margin:26px auto;padding:0 18px}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;margin-bottom:20px}
+h1{margin:0 0 8px;font-size:30px;font-weight:900}h2{font-size:21px;font-weight:900;margin:0 0 10px}
+small,.muted{color:var(--muted)}label{display:block;font-weight:800;margin:12px 0 5px}
+input{width:100%;padding:12px;border:2px solid #cfd8e0;border-radius:12px;font:inherit}input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:14px;padding:11px 18px;text-decoration:none;font:inherit;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #0a4a3d}.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.light{background:#fff;color:var(--green);border:2px solid #b7d5c9;box-shadow:0 4px 0 #b7d5c9}
+.flash{padding:12px 16px;border-radius:14px;margin:12px 0;background:var(--pale);font-weight:700}.flash.error{background:#fff0ee;color:#912018}.flash.success{background:#eaf7ef;color:#14532d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.metric{padding:16px;border-radius:16px;background:#f4faf7;border:2px solid #e1f0e9}.metric b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:14px}
+.ar{font:34px "Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{background:var(--pale);color:var(--green);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:800}
+form.inline{display:inline}button.link{background:#ffffff1a;border:0;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.card{padding:16px}table{font-size:13px}h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hbrand{display:flex;align-items:center;gap:10px}
+.lamp{--lc:#ffd166;border:0;background:none;padding:0;margin:-6px 0 -10px;cursor:pointer;line-height:0;touch-action:none;border-radius:12px;flex:none}
+.lamp svg{overflow:visible}
+.lamp:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.lamp #lcord{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.lamp.drag #lcord{transition:none}
+.lamp #lcone,.lamp #lbulb,.lamp #lrim{transition:opacity .25s,fill .25s}
+.lamp #lbulb{filter:drop-shadow(0 0 5px var(--lc))}
+.lamp.off #lcone{opacity:0}.lamp.off #lbulb{fill:#3a3f46!important;filter:none}.lamp.off #lrim{fill:#2a2f36!important}
+@media(prefers-reduced-motion:reduce){.lamp #lcord{transition:none}}
+</style>{% block head %}{% endblock %}</head><body><header><div class="hbrand"><button type="button" id="lamp" class="lamp" aria-label="Tirer la ficelle de la lampe : changer de couleur ou éteindre" title="Tire la ficelle !"><svg viewBox="0 0 76 92" width="56" height="74" aria-hidden="true" focusable="false"><defs><radialGradient id="lampg" cx="50%" cy="0%" r="100%"><stop offset="0" style="stop-color:var(--lc)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--lc)" stop-opacity="0"/></radialGradient></defs><path id="lcone" d="M30 36 L66 30 L86 92 L8 92 Z" fill="url(#lampg)"/><ellipse cx="24" cy="87" rx="17" ry="4" fill="#161a1f" stroke="#d4a84b" stroke-width="1.2"/><path d="M24 84 L22 58 L38 34" fill="none" stroke="#1d2228" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="58" r="3" fill="#d4a84b"/><g transform="rotate(-14 44 24)"><path d="M26 34 Q28 8 46 8 Q64 8 66 34 Z" fill="#14181d" stroke="#d4a84b" stroke-width="1.4"/><ellipse id="lrim" cx="46" cy="34" rx="20" ry="2.6" style="fill:var(--lc)"/></g><circle id="lbulb" cx="45" cy="35" r="4.5" style="fill:var(--lc)"/><g id="lcord"><line x1="66" y1="29" x2="66" y2="60" stroke="#d4a84b" stroke-width="1.3"/><circle cx="66" cy="63" r="3.6" fill="#e9c46a" stroke="#b8862b" stroke-width=".8"/></g></svg></button><div><div class="brand"><span style="font:700 28px/1.3 'Noto Naskh Arabic','Amiri',serif">الْعِلْمُ نُورٌ</span> <span style="font-size:16px;color:#fff;font-weight:800">Le savoir est une lumière</span></div><small style="color:#d5e7e1">Apprends l’arabe pas à pas</small></div></div>{% if user %}<div>{% if not user['must_change_password'] %}<a href="{{ url_for('dashboard') }}">{{ 'Espace professeur' if user['role']=='teacher' else 'Accueil' }}</a> · <a href="{{ url_for('arabe') }}">Cours d’arabe</a> <a href="{{ url_for('coran') }}">Coran</a> · {% endif %}{{ user['display_name'] }} · {{ 'Professeur' if user['role']=='teacher' else 'Élève' }} <form class="inline" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link">Déconnexion</button></form></div>{% endif %}</header><main>{% for cat,msg in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% block content %}{% endblock %}</main><script>
+(function(){var L=document.getElementById("lamp");if(!L)return;
+var COL=LAMP.COL,i=LAMP.i,cord=document.getElementById("lcord");
+function apply(){var c=COL[i];LAMP.apply(i);L.classList.toggle("off",c===null);L.setAttribute("title",c===null?"Rallumer la lampe":"Tire la ficelle !");try{localStorage.setItem("lamp2",String(i))}catch(e){}}
+function click(){try{var A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();o.type="square";o.frequency.value=170;g.gain.setValueAtTime(.05,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.05);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.06);setTimeout(function(){A.close()},200)}catch(e){}}
+function pull(){i=(i+1)%COL.length;apply();click()}
+var y0=null;
+L.addEventListener("pointerdown",function(e){y0=e.clientY;L.classList.add("drag");try{L.setPointerCapture(e.pointerId)}catch(x){}});
+L.addEventListener("pointermove",function(e){if(y0===null)return;var d=Math.max(0,Math.min(14,e.clientY-y0));cord.style.transform="translateY("+d+"px)"});
+function end(){if(y0===null)return;y0=null;L.classList.remove("drag");cord.style.transform="translateY(9px)";setTimeout(function(){cord.style.transform=""},120);pull()}
+L.addEventListener("pointerup",end);L.addEventListener("pointercancel",function(){y0=null;L.classList.remove("drag");cord.style.transform=""});
+L.addEventListener("click",function(e){if(e.detail===0){cord.style.transform="translateY(9px)";setTimeout(function(){cord.style.transform=""},120);pull()}});
+apply()})();
+</script></body></html>
